@@ -112,6 +112,7 @@ async function visaVisualisering(el, m) {
       <div class="visare-verktyg">
         <div class="grupp" aria-label="Vinklar">
           ${Object.entries(VYNAMN).map(([k, n]) => `<button data-vy="${k}">${n}</button>`).join('')}
+          <button id="fritt" class="vaxel" aria-pressed="false" title="Rotera, zooma och panorera fritt med mus eller fingrar">Rör fritt</button>
         </div>
         ${rorliga.length ? `
         <div class="grupp" aria-label="Öppna och stäng">
@@ -120,8 +121,16 @@ async function visaVisualisering(el, m) {
         </div>` : ''}
       </div>
     </div>
-    <p class="muted liten">Dra för att rotera, scrolla/nyp för att zooma, högerklick eller två fingrar för att panorera.
-    ${rorliga.length ? 'Klicka på dörrar och lådor för att öppna/stänga dem.' : ''}</p>`;
+    <p class="muted liten" id="visare-hjalp"></p>`;
+
+  const hjalp = el.querySelector('#visare-hjalp');
+  const klickText = rorliga.length ? ' Klicka på dörrar och lådor för att öppna/stänga dem.' : '';
+  const sattHjalp = (fritt) => {
+    hjalp.textContent = (fritt
+      ? 'Dra för att rotera, scrolla/nyp för att zooma, högerklick eller två fingrar för att panorera.'
+      : 'Välj en vinkel med knapparna. Tryck på ”Rör fritt” för att själv vrida och zooma.') + klickText;
+  };
+  sattHjalp(false);
 
   const knappar = el.querySelectorAll('[data-rorlig]');
   aktivVisare = skapaVisare(el.querySelector('#visare'), m, {
@@ -133,6 +142,14 @@ async function visaVisualisering(el, m) {
   el.querySelectorAll('[data-vy]').forEach((b) => b.addEventListener('click', () => aktivVisare.sattVy(b.dataset.vy)));
   el.querySelectorAll('[data-alla]').forEach((b) => b.addEventListener('click', () => aktivVisare.sattAlla(b.dataset.alla === '1')));
   knappar.forEach((b) => b.addEventListener('click', () => aktivVisare.vaxla(b.dataset.rorlig)));
+  const fritt = el.querySelector('#fritt');
+  aktivVisare.sattFritt(false);
+  fritt.addEventListener('click', () => {
+    const pa = fritt.getAttribute('aria-pressed') !== 'true';
+    fritt.setAttribute('aria-pressed', String(pa));
+    aktivVisare.sattFritt(pa);
+    sattHjalp(pa);
+  });
 }
 
 function visaRitning(el, m) {

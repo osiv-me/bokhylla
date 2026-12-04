@@ -77,8 +77,11 @@ export function skapaVisare(container, modell, { onChange } = {}) {
   const camera = new THREE.PerspectiveCamera(35, 1, 0.01, 100);
   const controls = new OrbitControls(camera, renderer.domElement);
   controls.enableDamping = true;
+  controls.enabled = false; // låst som standard – slås på med sattFritt(true)
   controls.target.copy(mitt);
   controls.maxPolarAngle = Math.PI / 2 - 0.02;
+  controls.minAzimuthAngle = -Math.PI / 2 + 0.05; // stanna framför väggen
+  controls.maxAzimuthAngle = Math.PI / 2 - 0.05;
   controls.minDistance = storst * 0.3;
   controls.maxDistance = storst * 6;
 
@@ -199,7 +202,7 @@ export function skapaVisare(container, modell, { onChange } = {}) {
   };
   const onMove = (ev) => {
     if (ev.buttons) return;
-    renderer.domElement.style.cursor = traff(ev) ? 'pointer' : 'grab';
+    renderer.domElement.style.cursor = traff(ev) ? 'pointer' : (controls.enabled ? 'grab' : 'default');
   };
   renderer.domElement.addEventListener('pointerdown', onDown);
   renderer.domElement.addEventListener('pointerup', onUp);
@@ -245,6 +248,11 @@ export function skapaVisare(container, modell, { onChange } = {}) {
   return {
     sattVy,
     vaxla,
+    /** Slå på/av fri rotation, zoom och panorering med mus/finger. */
+    sattFritt(pa) {
+      controls.enabled = pa;
+      renderer.domElement.style.touchAction = pa ? 'none' : 'pan-y';
+    },
     sattAlla(oppen) { for (const id of rorliga.keys()) vaxla(id, oppen); },
     arOppen: (id) => rorliga.get(id)?.oppen ?? false,
     bild: () => renderer.domElement.toDataURL('image/png'),
