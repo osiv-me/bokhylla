@@ -1,0 +1,71 @@
+# Modellformat
+
+Varje alternativ är en fil `site/alternativ/<id>/modell.js` som exporterar ett objekt.
+Alla mått i millimeter.
+
+```js
+import { del } from '../../js/modell.js';
+
+const T = 18; // skivtjocklek
+
+export default {
+  id: 'a',                         // samma som mappnamnet
+  namn: 'Alternativ A – …',
+  beskrivning: 'Kort text som visas för snickaren.',
+
+  status: {                        // 'klar' | 'utkast' | 'ej-klar'
+    visualisering: 'utkast',
+    ritning: 'ej-klar',            // 'ej-klar' döljer fliken på sajten
+    kapning: 'ej-klar',
+  },
+
+  material: {
+    furu18: {
+      namn: 'Furu limfog 18 mm',   // visas i kapningslistan
+      farg: '#dcb98f',             // färg i 3D
+      textur: 'tra',               // valfritt: träådring i 3D
+      opacitet: 0.4,               // valfritt: t.ex. glas
+    },
+  },
+
+  rorliga: [
+    // Dörr/lucka: roterar runt en axel genom pivot-punkten.
+    // Vänsterhängd dörr (gångjärn vänster) → negativ vinkel, högerhängd → positiv.
+    // Uppfällbar lucka: axel 'x'.
+    { id: 'dorr-v', namn: 'Vänster dörr', typ: 'gangjarn', axel: 'y', pivot: [x, y, z], vinkel: -105 },
+    // Låda: förflyttas längs riktningen.
+    { id: 'lada-1', namn: 'Översta lådan', typ: 'lada', riktning: [0, 0, 1], stracka: 300 },
+  ],
+
+  delar: [
+    //  id        namn           material  pos [x,y,z]   storlek [dx,dy,dz]  extra
+    del('sida-v', 'Sida vänster', 'furu18', [0, 0, 0], [T, 2000, 330]),
+    del('dorr-v', 'Dörr vänster', 'mdf18', [1, 81, 330], [398, 716, T], { rorlig: 'dorr-v' }),
+    del('skena', 'Lådskena', 'stal', [...], [...], { kapas: false }),
+    del('bak', 'Bakstycke', 'hdf3', [...], [...], { notering: 'Spikas i bakkant' }),
+  ],
+
+  detaljer: [
+    { titel: 'Sockel', beskrivning: '…', vy: 'sida', delar: ['sida-h', 'sockel'] },
+    { titel: 'Hörnfog', bild: 'alternativ/a/hornfog.svg' },
+  ],
+};
+```
+
+## Extra-fält på delar
+
+| Fält       | Betydelse |
+|------------|-----------|
+| `rorlig`   | id på en grupp i `rorliga`. Delen öppnas/stängs med gruppen. |
+| `kapas`    | `false` = tas inte med i kapningslistan. |
+| `notering` | Visas i kapningslistan. Delar med olika notering slås inte ihop. |
+
+## Hur saker härleds
+
+- **Kapningslista:** längd = största måttet, bredd = mellersta, tjocklek = minsta.
+  Identiska delar (samma namn, mått, material och notering) slås ihop med antal.
+- **Ritning:** vyerna Framifrån, Framifrån utan rörliga delar, Från höger sida och
+  Ovanifrån genereras automatiskt. Totalmått ritas alltid. Fria mått ritas mellan
+  liggande skivor (hyllplan) och stående skivor (sidor/mittväggar).
+- **3D:** varje del blir ett block med materialets färg/textur. Klick på rörliga delar
+  öppnar/stänger dem.

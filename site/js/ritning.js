@@ -1,0 +1,129 @@
+// Del 2: Ritningar. Genererar ortografiska vyer (SVG) direkt från modellens delar,
+// med totalmått och fria mått mellan hyllplan/väggar. Rörliga delar ritas stängda.
+import { granser, mm } from './modell.js';
+
+// h/v = vilken axel som blir horisontell/vertikal i bilden, med tecken.
+// djup = axeln som bestämmer ritordningen (det som är närmast betraktaren ritas sist).
+const VYER = {
+  fram: { namn: 'Framifrån', h: [0, 1], v: [1, 1], djup: [2, 1] },
+  bak: { namn: 'Bakifrån', h: [0, -1], v: [1, 1], djup: [2, -1] },
+  sida: { namn: 'Från höger sida', h: [2, -1], v: [1, 1], djup: [0, 1] },
+  ovan: { namn: 'Ovanifrån', h: [0, 1], v: [2, -1], djup: [1, 1] },
+};
+export const VYNAMN = Object.fromEntries(Object.entries(VYER).map(([k, v]) => [k, v.namn]));
+
+function intervall(d, [axel, tecken]) {
+  const a = d.pos[axel] * tecken;
+  const b = (d.pos[axel] + d.storlek[axel]) * tecken;
+  return [Math.min(a, b), Math.max(a, b)];
+}
+
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+/**
+ * Rita en vy som SVG-sträng.
+ * @param {object} modell
+ * @param {object} opt { vy: 'fram'|'bak'|'sida'|'ovan', delar?: string[] (bara dessa), utan?: string[] (exkludera), friaMatt?: bool }
+ */
+export function ritaVy(modell, opt = {}) {
+  const vy = VYER[opt.vy ?? 'fram'];
+  let delar = modell.delar;
+  if (opt.delar) delar = delar.filter((d) => opt.delar.includes(d.id));
+  if (opt.utan) delar = delar.filter((d) => !opt.utan.includes(d.id) && !opt.utan.includes(d.rorlig));
+  if (!delar.length) return '<p class="muted">Inga delar att rita.</p>';
+
+  const rects = delar.map((d) => {
+    const [h0, h1] = intervall(d, vy.h);
+    const [v0, v1] = intervall(d, vy.v);
+    const djup = (d.pos[vy.djup[0]] + d.storlek[vy.djup[0]]) * vy.djup[1];
+    return { d, h0, h1, v0, v1, djup };
+  }).sort((a, b) => a.djup - b.djup);
+
+  const H0 = Math.min(...rects.map((r) => r.h0)), H1 = Math.max(...rects.map((r) => r.h1));
+  const V0 = Math.min(...rects.map((r) => r.v0)), V1 = Math.max(...rects.map((r) => r.v1));
+  const B = H1 - H0, H = V1 - V0;
+  const stor = Math.max(B, H);
+  const fs = Math.max(stor * 0.034, 14);  // textstorlek i mm-enheter
+  const steg = fs * 2.4;                   // avstånd mellan måttkedjor
+  const marg = steg * 2.6;
+
+  const X = (h) => h - H0 + marg;
+  const Y = (v) => V1 - v + marg;
+  const W = B + 2 * marg, Hs = H + 2 * marg;
+
+  const ut = [];
+  ut.push(`<svg class="ritning" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W.toFixed(1)} ${Hs.toFixed(1)}" style="--fs:${fs}px">`);
+  ut.push(`<g class="delar">`);
+  for (const r of rects) {
+    const m = modell.material[r.d.material];
+    ut.push(`<rect x="${X(r.h0)}" y="${Y(r.v1)}" width="${r.h1 - r.h0}" height="${r.v1 - r.v0}" ` +
+      `data-id="${esc(r.d.id)}" class="${r.d.rorlig ? 'rorlig' : ''}"><title>${esc(r.d.namn)} – ${esc(m?.namn ?? r.d.material)}</title></rect>`);
+  }
+  ut.push(`</g><g class="matt" font-size="${fs}">`);
+
+  const pil = fs * 0.35;
+  function mattH(a, b, y, text = mm(b - a)) {
+    if (b - a < 0.5) return;
+    ut.push(`<line x1="${X(a)}" y1="${y}" x2="${X(b)}" y2="${y}"/>`);
+    for (const x of [X(a), X(b)]) ut.push(`<line x1="${x - pil}" y1="${y + pil}" x2="${x + pil}" y2="${y - pil}" class="tick"/>`);
+    ut.push(`<text x="${(X(a) + X(b)) / 2}" y="${y - fs * 0.35}" text-anchor="middle">${text}</text>`);
+  }
+  function mattV(a, b, x, text = mm(b - a)) {
+    if (b - a < 0.5) return;
+    ut.push(`<line x1="${x}" y1="${Y(a)}" x2="${x}" y2="${Y(b)}"/>`);
+    for (const y of [Y(a), Y(b)]) ut.push(`<line x1="${x - pil}" y1="${y + pil}" x2="${x + pil}" y2="${y - pil}" class="tick"/>`);
+    const cy = (Y(a) + Y(b)) / 2;
+    ut.push(`<text x="${x - fs * 0.35}" y="${cy}" text-anchor="middle" transform="rotate(-90 ${x - fs * 0.35} ${cy})">${text}</text>`);
+  }
+  function hjalp(x1, y1, x2, y2) { ut.push(`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" class="hjalp"/>`); }
+
+  // Totalmått
+  const yTot = Y(V0) + steg * 2;
+  hjalp(X(H0), Y(V0) + fs * 0.4, X(H0), yTot + pil);
+  hjalp(X(H1), Y(V0) + fs * 0.4, X(H1), yTot + pil);
+  mattH(H0, H1, yTot);
+  const xTot = X(H0) - steg * 2;
+  hjalp(X(H0) - fs * 0.4, Y(V0), xTot - pil, Y(V0));
+  hjalp(X(H0) - fs * 0.4, Y(V1), xTot - pil, Y(V1));
+  mattV(V0, V1, xTot);
+
+  if (opt.friaMatt !== false) {
+    // Fria mått mellan "liggande" delar (hyllplan) – till höger.
+    const tunn = Math.max(fs * 2.5, 40);
+    const liggande = rects.filter((r) => r.v1 - r.v0 <= tunn && r.h1 - r.h0 >= B * 0.3 && !r.d.rorlig)
+      .sort((a, b) => a.v0 - b.v0);
+    if (liggande.length >= 2) {
+      const x = X(H1) + steg;
+      for (let i = 0; i + 1 < liggande.length; i++) {
+        const a = liggande[i], b = liggande[i + 1];
+        if (b.v0 - a.v1 > 1) mattV(a.v1, b.v0, x);
+      }
+    }
+    // Fria mått mellan "stående" delar (sidor, mittväggar) – under.
+    const staende = rects.filter((r) => r.h1 - r.h0 <= tunn && r.v1 - r.v0 >= H * 0.3 && !r.d.rorlig)
+      .sort((a, b) => a.h0 - b.h0);
+    if (staende.length >= 2) {
+      const y = Y(V0) + steg;
+      for (let i = 0; i + 1 < staende.length; i++) {
+        const a = staende[i], b = staende[i + 1];
+        if (b.h0 - a.h1 > 1) mattH(a.h1, b.h0, y);
+      }
+    }
+  }
+  ut.push('</g></svg>');
+  return ut.join('');
+}
+
+/** Standarduppsättning av vyer för en översiktsritning. */
+export function standardvyer(modell) {
+  const harRorliga = (modell.rorliga ?? []).length > 0;
+  const vyer = [{ titel: 'Framifrån', vy: 'fram' }];
+  if (harRorliga) vyer.push({ titel: 'Framifrån utan dörrar/lådor', vy: 'fram', utan: modell.rorliga.map((r) => r.id) });
+  vyer.push({ titel: 'Från höger sida', vy: 'sida' }, { titel: 'Ovanifrån', vy: 'ovan' });
+  return vyer;
+}
+
+export function sammanfattning(modell) {
+  const g = granser(modell.delar);
+  return `B ${mm(g.storlek[0])} × H ${mm(g.storlek[1])} × D ${mm(g.storlek[2])} mm`;
+}

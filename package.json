@@ -1,0 +1,10 @@
+{
+  "name": "bokhylla",
+  "private": true,
+  "type": "module",
+  "description": "Statisk sajt med visualisering, ritning och kapningslista för en bokhylla.",
+  "scripts": {
+    "start": "python3 -m http.server 8417 --directory site",
+    "kontrollera": "node scripts/kontrollera.mjs"
+  }
+}
