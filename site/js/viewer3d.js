@@ -79,10 +79,7 @@ export function skapaVisare(container, modell, { onChange } = {}) {
   controls.enableDamping = true;
   controls.enabled = false; // låst som standard – slås på med sattFritt(true)
   controls.target.copy(mitt);
-  controls.maxPolarAngle = Math.PI / 2 - 0.02;
-  controls.minAzimuthAngle = -Math.PI / 2 + 0.05; // stanna framför väggen
-  controls.maxAzimuthAngle = Math.PI / 2 - 0.05;
-  controls.minDistance = storst * 0.3;
+  controls.maxPolarAngle = Math.PI / 2 - 0.02;  controls.minDistance = storst * 0.3;
   controls.maxDistance = storst * 6;
 
   // Ljus
