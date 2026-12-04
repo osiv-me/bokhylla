@@ -56,8 +56,15 @@ export function ritaVy(modell, opt = {}) {
   ut.push(`<g class="delar">`);
   for (const r of rects) {
     const m = modell.material[r.d.material];
-    ut.push(`<rect x="${X(r.h0)}" y="${Y(r.v1)}" width="${r.h1 - r.h0}" height="${r.v1 - r.v0}" ` +
-      `data-id="${esc(r.d.id)}" class="${r.d.rorlig ? 'rorlig' : ''}"><title>${esc(r.d.namn)} – ${esc(m?.namn ?? r.d.material)}</title></rect>`);
+    const attr = `data-id="${esc(r.d.id)}" class="${r.d.rorlig ? 'rorlig' : ''}"`;
+    const titel = `<title>${esc(r.d.namn)} – ${esc(m?.namn ?? r.d.material)}</title>`;
+    if (r.d.profil && vy.h[0] === 0 && vy.v[0] === 1) {
+      // Sned form sedd framifrån/bakifrån: rita polygonen. I övriga vyer räcker den omslutande lådan.
+      const p = r.d.profil.map(([x, y]) => `${X(x * vy.h[1])},${Y(y)}`).join(' ');
+      ut.push(`<polygon points="${p}" ${attr}>${titel}</polygon>`);
+    } else {
+      ut.push(`<rect x="${X(r.h0)}" y="${Y(r.v1)}" width="${r.h1 - r.h0}" height="${r.v1 - r.v0}" ${attr}>${titel}</rect>`);
+    }
   }
   ut.push(`</g><g class="matt" font-size="${fs}">`);
 

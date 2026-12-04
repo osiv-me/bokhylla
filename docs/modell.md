@@ -52,6 +52,21 @@ export default {
 };
 ```
 
+## Sneda delar (profildelar)
+
+För delar som inte är rätvinkliga sett framifrån, t.ex. snedkapade sidor under ett snedtak:
+
+```js
+import { del, profilDel } from '../../js/modell.js';
+//        id        namn                  material  hörn i framvyn [[x,y],…]                 [z0, dz]
+profilDel('sida-v', 'Sida (snedkapad)', 'mdf19', [[0, 0], [19, 0], [19, 1493], [0, 1470]], [0, 328]),
+```
+
+Formen sträcks ut i djupled. Framvyn/bakvyn ritar polygonen, övriga vyer den omslutande lådan.
+Kapningslistan anger ämnesmåttet längs formens längsta kant – lägg gärna till
+`notering: 'Snedkapas'`. Se `site/alternativ/alternativ-1/modell.js` för hjälpfunktioner
+(`yTak`, `xUnder`, `hyllplan()`) som räknar fram snedkapningar.
+
 ## Extra-fält på delar
 
 | Fält       | Betydelse |

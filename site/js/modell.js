@@ -11,6 +11,39 @@ export function del(id, namn, material, pos, storlek, extra = {}) {
   return { id, namn, material, pos, storlek, ...extra };
 }
 
+/**
+ * Skapa en del med sned form sett framifrån (t.ex. snedkapad sida, lutande takskiva).
+ * `punkter` = hörnen [[x,y], …] i framvyn (mm, absoluta koordinater), i ordning runt formen.
+ * Formen sträcks ut i djupled från z0 till z0 + dz.
+ * pos/storlek blir formens omslutande låda, så granser() och sido-/ovanvyer fungerar som vanligt.
+ * Kapningslistan räknar ämnesmåttet längs formens längsta kant.
+ */
+export function profilDel(id, namn, material, punkter, [z0, dz], extra = {}) {
+  const xs = punkter.map((p) => p[0]), ys = punkter.map((p) => p[1]);
+  const x0 = Math.min(...xs), y0 = Math.min(...ys);
+  return del(id, namn, material, [x0, y0, z0], [Math.max(...xs) - x0, Math.max(...ys) - y0, dz],
+    { ...extra, profil: punkter });
+}
+
+/**
+ * Ämnesmått för en profildel: [längd, bredd] för den minsta rektangel som är riktad längs
+ * formens längsta kant och rymmer hela formen.
+ */
+export function profilAmne(punkter) {
+  let bast = null;
+  for (let i = 0; i < punkter.length; i++) {
+    const [ax, ay] = punkter[i], [bx, by] = punkter[(i + 1) % punkter.length];
+    const l = Math.hypot(bx - ax, by - ay);
+    if (!bast || l > bast.l) bast = { l, ux: (bx - ax) / l, uy: (by - ay) / l };
+  }
+  const { ux, uy } = bast;
+  const u = punkter.map(([x, y]) => x * ux + y * uy);
+  const v = punkter.map(([x, y]) => -x * uy + y * ux);
+  // Ämnet avrundas uppåt till hel mm (avrundningsfel som 19,0000001 räknas som 19).
+  const hel = (x) => Math.ceil(x - 0.01);
+  return [hel(Math.max(...u) - Math.min(...u)), hel(Math.max(...v) - Math.min(...v))];
+}
+
 /** Yttre gränser för en mängd delar: { min:[x,y,z], max:[x,y,z], storlek:[dx,dy,dz] } */
 export function granser(delar) {
   const min = [Infinity, Infinity, Infinity];
@@ -51,6 +84,9 @@ export function validera(modell) {
     if (!modell.material[d.material]) fel.push(`Del "${d.id}" har okänt material "${d.material}"`);
     if (d.rorlig && !rorliga.has(d.rorlig)) fel.push(`Del "${d.id}" pekar på okänd rörlig grupp "${d.rorlig}"`);
     if (d.storlek.some((v) => !(v > 0))) fel.push(`Del "${d.id}" har ogiltig storlek`);
+    if (d.profil && (d.profil.length < 3 || d.profil.flat().some((v) => !Number.isFinite(v)))) {
+      fel.push(`Del "${d.id}" har ogiltig profil`);
+    }
   }
   return fel;
 }

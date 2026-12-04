@@ -125,13 +125,22 @@ export function skapaVisare(container, modell, { onChange } = {}) {
   const kantMaterial = new THREE.LineBasicMaterial({ color: '#3a3026', transparent: true, opacity: 0.28 });
   for (const d of modell.delar) {
     const [dx, dy, dz] = d.storlek;
-    const geo = new THREE.BoxGeometry(dx * S, dy * S, dz * S);
+    let geo, centrum;
+    if (d.profil) {
+      // Sned form: polygonen i framvyn sträcks ut i djupled. Geometrin ligger i absoluta
+      // x/y-koordinater, så "centrum" är bara förskjutningen i z.
+      const form = new THREE.Shape(d.profil.map(([x, y]) => new THREE.Vector2(x * S, y * S)));
+      geo = new THREE.ExtrudeGeometry(form, { depth: dz * S, bevelEnabled: false });
+      centrum = [0, 0, d.pos[2] * S];
+    } else {
+      geo = new THREE.BoxGeometry(dx * S, dy * S, dz * S);
+      centrum = d.pos.map((p, i) => (p + d.storlek[i] / 2) * S);
+    }
     const staende = dy >= Math.max(dx, dz);
     const mesh = new THREE.Mesh(geo, skapaMaterial(modell.material[d.material] ?? {}, staende));
     mesh.castShadow = true;
     mesh.receiveShadow = true;
     mesh.add(new THREE.LineSegments(new THREE.EdgesGeometry(geo), kantMaterial));
-    const centrum = d.pos.map((p, i) => (p + d.storlek[i] / 2) * S);
     const r = d.rorlig && rorliga.get(d.rorlig);
     if (r) {
       mesh.position.set(centrum[0] - r.pivot[0], centrum[1] - r.pivot[1], centrum[2] - r.pivot[2]);

@@ -60,18 +60,17 @@ Sätt bara `'klar'` när användaren uttryckligen godkänt den delen.
 
 ## Arbetsflöde för agenter
 
-1. **Nytt alternativ:** kopiera närmaste befintliga mapp i `site/alternativ/` (de arkiverade
-   `exempel-dorrar` och `exempel-lador` är mallar för dörrar resp. lådor), byt `id`
+1. **Nytt alternativ:** alternativen heter `alternativ-1`, `alternativ-2` … Kopiera
+   modellfilen från det alternativ som varianten utgår från (eller de arkiverade
+   `exempel-dorrar`/`exempel-lador` som mallar för dörrar resp. lådor), byt `id`
    (ska matcha mappnamnet), lägg till id:t i `ALTERNATIV` i `site/alternativ/index.js`,
-   skapa `docs/alternativ/<id>/README.md` (se "Tolka bilder" nedan).
-   Arkivera ett alternativ genom att flytta id:t från `ALTERNATIV` till `ARKIV` – det
-   döljs i listan men finns kvar, valideras och nås med direktlänk.
-2. **Tolka bilder:** användaren lägger inspirationsbilder/skisser i `docs/alternativ/<id>/`.
-   Titta på varje bild och skriv ner tolkningen i alternativets README *innan* du bygger:
-   vad bilden visar (proportioner, indelning, dörrar/lådor, sockel, material/färg),
-   vilka mått du uppskattar och varifrån, och en lista **Öppna frågor** med det som är
-   osäkert. Bekräfta tolkningen med användaren när något är tvetydigt. Notera vilka
-   beslut som togs i `docs/beslut.md`.
+   skapa `docs/alternativ/<id>/README.md` med skisslogg (se nedan) och skriv vilket
+   alternativ/vilken skiss det utgår från.
+   **Kopiera, dela inte kod** mellan alternativ – en ändring i ett alternativ får aldrig
+   ändra ett annat. Arkivera ett alternativ genom att flytta id:t från `ALTERNATIV` till
+   `ARKIV` – det döljs i listan men finns kvar, valideras och nås med direktlänk.
+2. **Ny skiss från användaren** (se avsnittet "Skisser och alternativ" nedan): spara den,
+   tolka den skriftligt, bekräfta, och bygg först därefter.
 3. **Ändra mått:** ändra konstanterna i modellfilen, kör `node scripts/kontrollera.mjs`,
    och titta i webbläsaren på alla tre flikarna.
 4. **Detaljritningar:** lägg till i `detaljer` – antingen en genererad vy
@@ -82,6 +81,31 @@ Sätt bara `'klar'` när användaren uttryckligen godkänt den delen.
    kontrollera konsolen. Ritningar ska ha rimliga fria mått.
 6. **Snickarperspektiv:** tänk på skivtjocklek, fogar (2–3 mm runt dörrar), bakstyckets
    placering, sockel, beslag. Fråga användaren hellre än att gissa på konstruktionsval.
+
+## Skisser och alternativ
+
+Användaren förklarar ändringar med egna ritningar (oftast Excalidraw). Varje ritning
+sparas i det alternativ den hör till, så att alternativen hålls isär över tid.
+
+1. **Hitta filen.** Användaren laddar ner till `~/Hämtningar`. Tar du den senaste filen
+   där, säg vilken fil du tog så att användaren kan rätta.
+2. **Ändring eller nytt alternativ?** Fråga om skissen ska *ändra* ett befintligt
+   alternativ eller bli ett *nytt* (`alternativ-N`), om användaren inte redan sagt det.
+3. **Spara den** i `docs/alternativ/<id>/skisser/` med löpnummer och beskrivande namn:
+   `01-grundskiss.excalidraw`, `02-dorr-mot-tv.excalidraw` … Kopiera, flytta inte
+   användarens original. Spara alltid originalet plus en bild (`.svg`/`.png`) med samma
+   namn – helst användarens egen export från Excalidraw, annars en egen rendering.
+   Ett nytt alternativ börjar om på `01`; skriv i dess README vilken skiss det utgår från.
+4. **Tolka skriftligt innan du bygger.** Lägg till en rad i skissloggen i alternativets
+   README (nr, datum, länk, vad den visar, resultat) och ett avsnitt `### NN – namn` med
+   bilden, tolkningen (proportioner, indelning, dörrar/lådor, sockel, material), vilka
+   mått du uppskattar och varifrån, och **Öppna frågor**. Diskutera med användaren och
+   markera tolkningen som bekräftad (med datum) när den är det.
+5. **Bygg och verifiera** enligt arbetsflödet ovan. Beslut som gäller flera alternativ
+   loggas i `docs/beslut.md`.
+6. **En commit per bekräftad ändring**, med alternativets namn och skissnummer i
+   meddelandet (t.ex. "Alternativ 1: dörren hängd mot TV:n (skiss 02)"), så att varje
+   version går att hitta tillbaka till. Commit görs när användaren ber om det.
 
 ## Konventioner
 

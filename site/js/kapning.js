@@ -2,13 +2,14 @@
 // Längd = största måttet, bredd = mellersta, tjocklek = minsta.
 // Delar med `kapas: false` (t.ex. köpta lådskenor) tas inte med.
 // `fiber: 'bredd'` på en del betyder att fiberriktningen går längs bredden (annars längs längden).
-import { mm } from './modell.js';
+import { mm, profilAmne } from './modell.js';
 
 export function kapningslista(modell) {
   const grupper = new Map(); // material → Map(nyckel → rad)
   for (const d of modell.delar) {
     if (d.kapas === false) continue;
-    const [L, B, T] = [...d.storlek].sort((a, b) => b - a);
+    const matt = d.profil ? [...profilAmne(d.profil), d.storlek[2]] : d.storlek;
+    const [L, B, T] = [...matt].sort((a, b) => b - a);
     const matKey = d.material;
     if (!grupper.has(matKey)) grupper.set(matKey, new Map());
     const rader = grupper.get(matKey);

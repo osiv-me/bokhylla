@@ -92,9 +92,9 @@ button[aria-pressed="true"] { background: var(--accent); color: #fff; border-col
 .ritning-fig figcaption { font-size: .9rem; margin-bottom: .4rem; }
 .ritning-fig img { max-width: 100%; height: auto; display: block; margin: 0 auto; }
 svg.ritning { width: 100%; height: auto; max-height: 75vh; display: block; }
-svg.ritning .delar rect { fill: #fff; stroke: #222; stroke-width: 1.2; vector-effect: non-scaling-stroke; }
-svg.ritning .delar rect.rorlig { fill: #fbfaf7; }
-svg.ritning .delar rect:hover { fill: var(--accent-ljus); }
+svg.ritning .delar :is(rect, polygon) { fill: #fff; stroke: #222; stroke-width: 1.2; vector-effect: non-scaling-stroke; }
+svg.ritning .delar :is(rect, polygon).rorlig { fill: #fbfaf7; }
+svg.ritning .delar :is(rect, polygon):hover { fill: var(--accent-ljus); }
 svg.ritning .matt line { stroke: #3b6ea8; stroke-width: .8; vector-effect: non-scaling-stroke; }
 svg.ritning .matt line.tick { stroke-width: 1.3; }
 svg.ritning .matt line.hjalp { stroke: #9cb6d6; stroke-dasharray: 3 3; }
