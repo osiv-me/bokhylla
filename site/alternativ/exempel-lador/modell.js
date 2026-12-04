@@ -1,5 +1,5 @@
-// Alternativ B – bred hylla med mittvägg och lådor.
-// EXEMPEL: bara visualiseringen är påbörjad, ritning och kapningslista är inte klara.
+// Arkiverat EXEMPEL (visas inte i listan): mittvägg och lådor, se funktionen lada().
+// Använd som mall när ett alternativ ska ha lådor.
 import { del } from '../../js/modell.js';
 
 const T = 18;
@@ -30,8 +30,8 @@ function lada(id, x0, x1, y) {
 }
 
 export default {
-  id: 'b',
-  namn: 'Alternativ B – bred med lådor',
+  id: 'exempel-lador',
+  namn: 'Exempel – bred med lådor',
   beskrivning: 'Exempel: 120 cm bred hylla med mittvägg och två lådor nedtill. Ritning och kapningslista är inte gjorda än.',
   status: {
     visualisering: 'utkast',

@@ -1,5 +1,5 @@
-// Alternativ A – smal bokhylla med två dörrar nedtill.
-// EXEMPEL för att visa strukturen. Byts ut när vi bestämt de riktiga måtten.
+// Arkiverat EXEMPEL (visas inte i listan): hängda dörrar med pivot/vinkel.
+// Använd som mall när ett alternativ ska ha dörrar.
 import { del } from '../../js/modell.js';
 
 const T = 18;      // skivtjocklek
@@ -14,8 +14,8 @@ const dorrH = MELLAN + T - SOCKEL - 2;
 const dorrB = (B - 2 - FOG) / 2;
 
 export default {
-  id: 'a',
-  namn: 'Alternativ A – smal med dörrar',
+  id: 'exempel-dorrar',
+  namn: 'Exempel – smal med dörrar',
   beskrivning: 'Exempel: 80 cm bred hylla med två påliggande dörrar nedtill och två lösa hyllplan ovanför.',
   status: {
     visualisering: 'utkast',

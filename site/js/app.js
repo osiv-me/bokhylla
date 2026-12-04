@@ -1,7 +1,7 @@
 // Sajtens ingång: enkel hash-routing.
 //   #/                    → lista över alternativ
 //   #/<id>/<flik>         → ett alternativ, flik = visualisering | ritning | kapning
-import { ALTERNATIV } from '../alternativ/index.js';
+import { ALTERNATIV, ARKIV } from '../alternativ/index.js';
 import { status, validera, mm } from './modell.js';
 import { ritaVy, standardvyer, sammanfattning } from './ritning.js';
 import { kapningslista, somCsv } from './kapning.js';
@@ -58,6 +58,7 @@ async function visaLista() {
       en ritning och en kapningslista. Delar som inte är klara ännu är markerade.</p>
     </section>
     <section class="kort-lista">
+      ${modeller.length ? '' : '<p class="muted">Inga alternativ upplagda ännu – de kommer snart.</p>'}
       ${modeller.map((m) => `
         <a class="kort" href="#/${m.id}/visualisering">
           <h2>${esc(m.namn)}</h2>
@@ -71,7 +72,7 @@ async function visaLista() {
 }
 
 async function visaAlternativ(id, flik) {
-  if (!ALTERNATIV.includes(id)) throw new Error(`Hittar inget alternativ "${id}".`);
+  if (!ALTERNATIV.includes(id) && !ARKIV.includes(id)) throw new Error(`Hittar inget alternativ "${id}".`);
   const m = await hamta(id);
   if (!FLIKAR.some((f) => f.id === flik)) flik = 'visualisering';
   document.title = `${m.namn} – Bokhylla`;

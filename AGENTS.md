@@ -28,7 +28,7 @@ site/                       ← det som publiceras (GitHub Pages)
   js/viewer3d.js            ← Del 1: 3D-visualisering (Three.js)
   js/ritning.js             ← Del 2: genererade SVG-ritningar med mått
   js/kapning.js             ← Del 3: kapningslista + CSV-export
-  alternativ/index.js       ← register: vilka alternativ som visas, i ordning
+  alternativ/index.js       ← register: ALTERNATIV (visas, i ordning) och ARKIV (dolda)
   alternativ/<id>/modell.js ← ETT alternativ = en modellfil (enda sanningskällan)
   alternativ/<id>/*.svg|png ← egna detaljbilder som ska synas på sajten
 docs/                       ← inspiration, skisser, foton, beslut (publiceras INTE)
@@ -60,18 +60,27 @@ Sätt bara `'klar'` när användaren uttryckligen godkänt den delen.
 
 ## Arbetsflöde för agenter
 
-1. **Nytt alternativ:** kopiera närmaste befintliga mapp i `site/alternativ/`, byt `id`
-   (ska matcha mappnamnet), lägg till id:t i `site/alternativ/index.js`, skapa
-   `docs/alternativ/<id>/` med en README för idéer/bilder.
-2. **Ändra mått:** ändra konstanterna i modellfilen, kör `node scripts/kontrollera.mjs`,
+1. **Nytt alternativ:** kopiera närmaste befintliga mapp i `site/alternativ/` (de arkiverade
+   `exempel-dorrar` och `exempel-lador` är mallar för dörrar resp. lådor), byt `id`
+   (ska matcha mappnamnet), lägg till id:t i `ALTERNATIV` i `site/alternativ/index.js`,
+   skapa `docs/alternativ/<id>/README.md` (se "Tolka bilder" nedan).
+   Arkivera ett alternativ genom att flytta id:t från `ALTERNATIV` till `ARKIV` – det
+   döljs i listan men finns kvar, valideras och nås med direktlänk.
+2. **Tolka bilder:** användaren lägger inspirationsbilder/skisser i `docs/alternativ/<id>/`.
+   Titta på varje bild och skriv ner tolkningen i alternativets README *innan* du bygger:
+   vad bilden visar (proportioner, indelning, dörrar/lådor, sockel, material/färg),
+   vilka mått du uppskattar och varifrån, och en lista **Öppna frågor** med det som är
+   osäkert. Bekräfta tolkningen med användaren när något är tvetydigt. Notera vilka
+   beslut som togs i `docs/beslut.md`.
+3. **Ändra mått:** ändra konstanterna i modellfilen, kör `node scripts/kontrollera.mjs`,
    och titta i webbläsaren på alla tre flikarna.
-3. **Detaljritningar:** lägg till i `detaljer` – antingen en genererad vy
+4. **Detaljritningar:** lägg till i `detaljer` – antingen en genererad vy
    (`{ titel, vy: 'fram'|'sida'|'ovan'|'bak', delar: [...] }`) eller en egen bild
    (`{ titel, bild: 'alternativ/<id>/fil.svg' }`) som sparas i alternativmappen under `site/`.
-4. **Verifiera visuellt** innan du säger att något är klart: starta servern, öppna
+5. **Verifiera visuellt** innan du säger att något är klart: starta servern, öppna
    `#/<id>/visualisering`, `#/<id>/ritning`, `#/<id>/kapning`, testa öppna/stäng och
    kontrollera konsolen. Ritningar ska ha rimliga fria mått.
-5. **Snickarperspektiv:** tänk på skivtjocklek, fogar (2–3 mm runt dörrar), bakstyckets
+6. **Snickarperspektiv:** tänk på skivtjocklek, fogar (2–3 mm runt dörrar), bakstyckets
    placering, sockel, beslag. Fråga användaren hellre än att gissa på konstruktionsval.
 
 ## Konventioner
