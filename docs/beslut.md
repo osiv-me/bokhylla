@@ -4,6 +4,8 @@ Kort logg över vad vi bestämt och varför. Nyast överst.
 
 | Datum | Beslut | Varför |
 |-------|--------|--------|
+| 2026-12-05 | Alternativ 1: täckskivan får dolda gångjärn och tryck-öppna, passbit 40 mm mot trappräcket, 40 mm luft i ytrummet. Fogen mot TV-delen förblir 3 mm | Inget ska synas framifrån. Höger kortsida är ett trappräcke |
+| 2026-12-04 | Alternativ 1, skiss 02: hemliga dörren svänger runt bakre högra hörnet på hjul in i ett ytrum bakom en täckskiva (golv–tak). Fog 3 mm mot TV-delen, väggen blir 3954 mm | Fri öppning, hjul bär vikten, ingen extra glipa behövs |
 | 2026-12-04 | Alternativ 1 = skissen: snedtak vänster, TV mitt, hemlig dörr till korridor höger, djup 350 | Skiss + svar i chatten, se docs/alternativ/alternativ-1 |
 | 2026-12-04 | Exemplen A och B arkiverade (exempel-dorrar, exempel-lador) | Behålls som mallar men visas inte |
 | 2026-12-04 | Repo och sajt uppsatta med två exempelalternativ (A, B) | Grund att bygga vidare på |

@@ -94,7 +94,8 @@ sparas i det alternativ den hör till, så att alternativen hålls isär över t
 3. **Spara den** i `docs/alternativ/<id>/skisser/` med löpnummer och beskrivande namn:
    `01-grundskiss.excalidraw`, `02-dorr-mot-tv.excalidraw` … Kopiera, flytta inte
    användarens original. Spara alltid originalet plus en bild (`.svg`/`.png`) med samma
-   namn – helst användarens egen export från Excalidraw, annars en egen rendering.
+   namn – helst användarens egen export från Excalidraw, annars
+   `node scripts/excalidraw-till-svg.mjs <fil>.excalidraw` (titta på resultatet i webbläsaren).
    Ett nytt alternativ börjar om på `01`; skriv i dess README vilken skiss det utgår från.
 4. **Tolka skriftligt innan du bygger.** Lägg till en rad i skissloggen i alternativets
    README (nr, datum, länk, vad den visar, resultat) och ett avsnitt `### NN – namn` med

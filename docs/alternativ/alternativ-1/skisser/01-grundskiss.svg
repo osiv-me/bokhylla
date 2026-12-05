@@ -1,36 +1,34 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="200 180 1100 560" width="1100" height="560" style="background:#fff">
-<polyline points="1212,213.0437469482422 1212.0001,213.0438469482422" fill="none" stroke="#000" stroke-width="2"/>
-<polyline points="403.1999969482422,268.2437515258789 242.3999786376953,433.84375762939453" fill="none" stroke="#000" stroke-width="2"/>
-<polyline points="243.1999969482422,433.84375762939453 240.8000030517578,710.6437759399414" fill="none" stroke="#000" stroke-width="2"/>
-<polyline points="406.3999786376953,267.4437484741211 1032.000015258789,266.6437454223633" fill="none" stroke="#000" stroke-width="2"/>
-<polyline points="1032.000015258789,266.6437454223633 1029.5999908447266,710.6437759399414" fill="none" stroke="#000" stroke-width="2"/>
-<polyline points="1032.000015258789,713.8437271118164 240.8000030517578,710.6437759399414" fill="none" stroke="#000" stroke-width="2"/>
-<polyline points="826.3999786376953,273.84375762939453 830.3999786376953,707.4437637329102" fill="none" stroke="#000" stroke-width="2"/>
-<polyline points="241.59999084472656,588.2437515258789 1029.5999908447266,589.0437393188477" fill="none" stroke="#000" stroke-width="2"/>
-<rect x="832.8000030517578" y="595.4437637329102" width="88.79998779296875" height="108" fill="none" stroke="#000" stroke-width="2"/>
-<rect x="936.0000152587891" y="594.6437454223633" width="92" height="109.60000610351562" fill="none" stroke="#000" stroke-width="2"/>
-<rect x="703.1999664306641" y="599.4437026977539" width="87.20001220703125" height="105.60003662109375" fill="none" stroke="#000" stroke-width="2"/>
-<rect x="561.9999847412109" y="600.2437515258789" width="87.20001220703125" height="105.60003662109375" fill="none" stroke="#000" stroke-width="2"/>
-<rect x="416.3999481201172" y="601.8437576293945" width="91.20001220703126" height="105.60003662109375" fill="none" stroke="#000" stroke-width="2"/>
-<rect x="247.59999084472656" y="599.443733215332" width="87.20001220703125" height="105.60003662109375" fill="none" stroke="#000" stroke-width="2"/>
-<polyline points="356.7999725341797,709.0437698364258 357.59999084472656,316.2437515258789" fill="none" stroke="#000" stroke-width="2"/>
-<polyline points="357.59999084472656,318.6437454223633 1032.000015258789,316.2437515258789" fill="none" stroke="#000" stroke-width="2"/>
-<polyline points="834.3999786376953,359.44376373291016 1017.5999908447266,358.6437454223633" fill="none" stroke="#000" stroke-width="2"/>
-<polyline points="839.0365536429128,468.7329094035388 1022.2365658499441,467.93289109299195" fill="none" stroke="#000" stroke-width="2"/>
-<polyline points="843.0365536429128,524.7328788859608 1026.236565849944,523.9328605754139" fill="none" stroke="#000" stroke-width="2"/>
-<polyline points="837.4365780569753,412.7328788859607 1020.6365902640066,411.9328605754138" fill="none" stroke="#000" stroke-width="2"/>
-<polyline points="292.7999725341797,385.04373931884766 355.1999969482422,382.6437454223633" fill="none" stroke="#000" stroke-width="2"/>
-<polyline points="351.99998474121094,435.44376373291016 246.3999786376953,437.84375762939453" fill="none" stroke="#000" stroke-width="2"/>
-<polyline points="245.59999084472656,484.2437515258789 352.8000030517578,479.44376373291016" fill="none" stroke="#000" stroke-width="2"/>
-<polyline points="352.8000030517578,537.0437393188477 248.8000030517578,536.2437515258789" fill="none" stroke="#000" stroke-width="2"/>
-<text x="453.59999084472656" y="441.84375762939453" font-size="20" font-family="sans-serif" fill="#c00">Öppen yta för att ställa</text>
-<text x="453.59999084472656" y="466.84375762939453" font-size="20" font-family="sans-serif" fill="#c00">TV</text>
-<text x="439.99998474121094" y="301.0437545776367" font-size="20" font-family="sans-serif" fill="#c00">Hylla</text>
-<text x="851.1999664306641" y="292.2437515258789" font-size="20" font-family="sans-serif" fill="#c00">Hylla</text>
-<text x="844.8000030517578" y="440.2437515258789" font-size="20" font-family="sans-serif" fill="#c00">Bokhylla som</text>
-<text x="844.8000030517578" y="465.2437515258789" font-size="20" font-family="sans-serif" fill="#c00">kan öppnas, likt</text>
-<text x="844.8000030517578" y="490.2437515258789" font-size="20" font-family="sans-serif" fill="#c00">hemlig dörr.</text>
-<text x="485.59999084472656" y="666.6437759399414" font-size="20" font-family="sans-serif" fill="#c00">Skåp som kan öppnas</text>
-<text x="863.1999664306641" y="649.0437393188477" font-size="20" font-family="sans-serif" fill="#c00">Skåp.</text>
-<text x="245.59999084472656" y="479.44376373291016" font-size="20" font-family="sans-serif" fill="#c00">Hyllor</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="220.8000030517578 193.0437469482422 1622.4000244140625 928.8000411987305" width="1622" height="929">
+<rect x="220.8000030517578" y="193.0437469482422" width="1622.4000244140625" height="928.8000411987305" fill="#fff"/>
+<polyline points="1212,213.0437469482422 1212.0001,213.0438469482422" stroke="#1e1e1e" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="403.1999969482422,268.2437515258789 242.3999786376953,433.84375762939453" stroke="#1e1e1e" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="243.1999969482422,433.84375762939453 240.8000030517578,710.6437759399414" stroke="#1e1e1e" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="406.3999786376953,267.4437484741211 1032.000015258789,266.6437454223633" stroke="#1e1e1e" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="1032.000015258789,266.6437454223633 1029.5999908447266,710.6437759399414" stroke="#1e1e1e" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="1032.000015258789,713.8437271118164 240.8000030517578,710.6437759399414" stroke="#1e1e1e" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="826.3999786376953,273.84375762939453 830.3999786376953,707.4437637329102" stroke="#1e1e1e" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="241.59999084472656,588.2437515258789 1029.5999908447266,589.0437393188477" stroke="#1e1e1e" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="832.8000030517578" y="595.4437637329102" width="88.79998779296875" height="108" stroke="#1e1e1e" stroke-width="2" fill="none"/>
+<rect x="936.0000152587891" y="594.6437454223633" width="92" height="109.60000610351562" stroke="#1e1e1e" stroke-width="2" fill="none"/>
+<rect x="703.1999664306641" y="599.4437026977539" width="87.20001220703125" height="105.60003662109375" stroke="#1e1e1e" stroke-width="2" fill="none"/>
+<rect x="561.9999847412109" y="600.2437515258789" width="87.20001220703125" height="105.60003662109375" stroke="#1e1e1e" stroke-width="2" fill="none"/>
+<rect x="416.3999481201172" y="601.8437576293945" width="91.20001220703126" height="105.60003662109375" stroke="#1e1e1e" stroke-width="2" fill="none"/>
+<rect x="247.59999084472656" y="599.443733215332" width="87.20001220703125" height="105.60003662109375" stroke="#1e1e1e" stroke-width="2" fill="none"/>
+<polyline points="356.7999725341797,709.0437698364258 357.59999084472656,316.2437515258789" stroke="#1e1e1e" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="357.59999084472656,318.6437454223633 1032.000015258789,316.2437515258789" stroke="#1e1e1e" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="834.3999786376953,359.44376373291016 1017.5999908447266,358.6437454223633" stroke="#1e1e1e" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="839.0365536429128,468.7329094035388 1022.2365658499441,467.93289109299195" stroke="#1e1e1e" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="843.0365536429128,524.7328788859608 1026.236565849944,523.9328605754139" stroke="#1e1e1e" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="837.4365780569753,412.7328788859607 1020.6365902640066,411.9328605754138" stroke="#1e1e1e" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="292.7999725341797,385.04373931884766 355.1999969482422,382.6437454223633" stroke="#1e1e1e" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="351.99998474121094,435.44376373291016 246.3999786376953,437.84375762939453" stroke="#1e1e1e" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="245.59999084472656,484.2437515258789 352.8000030517578,479.44376373291016" stroke="#1e1e1e" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="352.8000030517578,537.0437393188477 248.8000030517578,536.2437515258789" stroke="#1e1e1e" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text font-family="sans-serif" font-size="20" fill="#1e1e1e" text-anchor="start"><tspan x="453.59999084472656" y="441.84375762939453">Öppen yta för att ställa</tspan><tspan x="453.59999084472656" y="466.84375762939453">TV</tspan></text>
+<text font-family="sans-serif" font-size="20" fill="#1e1e1e" text-anchor="start"><tspan x="439.99998474121094" y="301.0437545776367">Hylla</tspan></text>
+<text font-family="sans-serif" font-size="20" fill="#1e1e1e" text-anchor="start"><tspan x="851.1999664306641" y="292.2437515258789">Hylla</tspan></text>
+<text font-family="sans-serif" font-size="20" fill="#1e1e1e" text-anchor="start"><tspan x="844.8000030517578" y="440.2437515258789">Bokhylla som</tspan><tspan x="844.8000030517578" y="465.2437515258789">kan öppnas, likt</tspan><tspan x="844.8000030517578" y="490.2437515258789">hemlig dörr.</tspan></text>
+<text font-family="sans-serif" font-size="20" fill="#1e1e1e" text-anchor="start"><tspan x="485.59999084472656" y="666.6437759399414">Skåp som kan öppnas</tspan></text>
+<text font-family="sans-serif" font-size="20" fill="#1e1e1e" text-anchor="start"><tspan x="863.1999664306641" y="649.0437393188477">Skåp.</tspan></text>
+<text font-family="sans-serif" font-size="20" fill="#1e1e1e" text-anchor="start"><tspan x="245.59999084472656" y="479.44376373291016">Hyllor</tspan></text>
 </svg>

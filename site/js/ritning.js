@@ -23,7 +23,8 @@ const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&l
 /**
  * Rita en vy som SVG-sträng.
  * @param {object} modell
- * @param {object} opt { vy: 'fram'|'bak'|'sida'|'ovan', delar?: string[] (bara dessa), utan?: string[] (exkludera), friaMatt?: bool }
+ * @param {object} opt { vy: 'fram'|'bak'|'sida'|'ovan', delar?: string[] (bara dessa), utan?: string[] (exkludera),
+ *   friaMatt?: bool, friaMattRorliga?: bool (ta med dörrar/luckor i fria mått) }
  */
 export function ritaVy(modell, opt = {}) {
   const vy = VYER[opt.vy ?? 'fram'];
@@ -97,7 +98,7 @@ export function ritaVy(modell, opt = {}) {
   if (opt.friaMatt !== false) {
     // Fria mått mellan "liggande" delar (hyllplan) – till höger.
     const tunn = Math.max(fs * 2.5, 40);
-    const liggande = rects.filter((r) => r.v1 - r.v0 <= tunn && r.h1 - r.h0 >= B * 0.3 && !r.d.rorlig)
+    const liggande = rects.filter((r) => r.v1 - r.v0 <= tunn && r.h1 - r.h0 >= B * 0.3 && (opt.friaMattRorliga || !r.d.rorlig))
       .sort((a, b) => a.v0 - b.v0);
     if (liggande.length >= 2) {
       const x = X(H1) + steg;
@@ -107,7 +108,7 @@ export function ritaVy(modell, opt = {}) {
       }
     }
     // Fria mått mellan "stående" delar (sidor, mittväggar) – under.
-    const staende = rects.filter((r) => r.h1 - r.h0 <= tunn && r.v1 - r.v0 >= H * 0.3 && !r.d.rorlig)
+    const staende = rects.filter((r) => r.h1 - r.h0 <= tunn && r.v1 - r.v0 >= H * 0.3 && (opt.friaMattRorliga || !r.d.rorlig))
       .sort((a, b) => a.h0 - b.h0);
     if (staende.length >= 2) {
       const y = Y(V0) + steg;
