@@ -4,6 +4,9 @@ Modell: [`site/alternativ/alternativ-1/modell.js`](../../../site/alternativ/alte
 
 Grundskissen för hela väggen. Fler varianter av samma vägg blir alternativ 2, 3 …
 
+> **Äldre alternativ.** Sedan 2026-12-07 är [alternativ 2](../alternativ-2/README.md) det aktiva. Det utgår från
+> versionen av alternativ 1 från 2026-12-06.
+
 ## Skisser
 
 Alla ritningar som underlag finns i [`skisser/`](skisser/), numrerade i ordning.

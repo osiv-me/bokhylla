@@ -1,7 +1,7 @@
 // Sajtens ingång: enkel hash-routing.
 //   #/                    → lista över alternativ
 //   #/<id>/<flik>         → ett alternativ, flik = visualisering | ritning | kapning
-import { ALTERNATIV, ARKIV } from '../alternativ/index.js';
+import { ALTERNATIV, ARKIV, AKTIVT } from '../alternativ/index.js';
 import { status, validera, mm } from './modell.js';
 import { ritaVy, standardvyer, sammanfattning } from './ritning.js';
 import { kapningslista, somCsv } from './kapning.js';
@@ -60,7 +60,8 @@ async function visaLista() {
     <section class="kort-lista">
       ${modeller.length ? '' : '<p class="muted">Inga alternativ upplagda ännu – de kommer snart.</p>'}
       ${modeller.map((m) => `
-        <a class="kort" href="#/${m.id}/visualisering">
+        <a class="kort ${m.id === AKTIVT ? 'aktivt' : 'aldre'}" href="#/${m.id}/visualisering">
+          <p class="etikett">${m.id === AKTIVT ? 'Aktivt' : 'Äldre'}</p>
           <h2>${esc(m.namn)}</h2>
           <p>${esc(m.beskrivning)}</p>
           <p class="matt-rad">${sammanfattning(m)}</p>
@@ -79,6 +80,8 @@ async function visaAlternativ(id, flik) {
   crumbs.innerHTML = `<span>/</span><a href="#/${id}/visualisering">${esc(m.namn)}</a>`;
 
   app.innerHTML = `
+    ${AKTIVT && id !== AKTIVT ? `<p class="aldre-notis">Det här är ett äldre alternativ.
+      <a href="#/${AKTIVT}/${flik}">Gå till det aktiva alternativet</a>.</p>` : ''}
     <section class="alt-huvud">
       <div>
         <h1>${esc(m.namn)}</h1>

@@ -65,7 +65,10 @@ Sätt bara `'klar'` när användaren uttryckligen godkänt den delen.
    `exempel-dorrar`/`exempel-lador` som mallar för dörrar resp. lådor), byt `id`
    (ska matcha mappnamnet), lägg till id:t i `ALTERNATIV` i `site/alternativ/index.js`,
    skapa `docs/alternativ/<id>/README.md` med skisslogg (se nedan) och skriv vilket
-   alternativ/vilken skiss det utgår från.
+   alternativ/vilken skiss det utgår från. `AKTIVT` i `site/alternativ/index.js` anger det
+   alternativ vi arbetar med. Det läggs först i `ALTERNATIV` och märks "Aktivt", övriga märks
+   "Äldre" och länkar till det aktiva. Byt aldrig id på ett alternativ, eftersom länkar kan ha
+   skickats till snickaren.
    **Kopiera, dela inte kod** mellan alternativ – en ändring i ett alternativ får aldrig
    ändra ett annat. Arkivera ett alternativ genom att flytta id:t från `ALTERNATIV` till
    `ARKIV` – det döljs i listan men finns kvar, valideras och nås med direktlänk.

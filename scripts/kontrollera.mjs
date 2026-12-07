@@ -1,11 +1,12 @@
 // Snabb kontroll av alla modeller utan webbläsare: node scripts/kontrollera.mjs
 // Körs även i GitHub Actions innan sajten publiceras.
-import { ALTERNATIV, ARKIV } from '../site/alternativ/index.js';
+import { ALTERNATIV, ARKIV, AKTIVT } from '../site/alternativ/index.js';
 import { validera, granser, mm } from '../site/js/modell.js';
 import { kapningslista } from '../site/js/kapning.js';
 import { ritaVy, standardvyer } from '../site/js/ritning.js';
 
 let fel = 0;
+if (AKTIVT && !ALTERNATIV.includes(AKTIVT)) { console.log(`✗ AKTIVT "${AKTIVT}" finns inte i ALTERNATIV`); fel++; }
 for (const id of [...ALTERNATIV, ...ARKIV]) {
   const { default: m } = await import(`../site/alternativ/${id}/modell.js`);
   const problem = validera(m);

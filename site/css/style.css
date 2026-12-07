@@ -57,6 +57,12 @@ button[aria-pressed="true"] { background: var(--accent); color: #fff; border-col
 }
 .kort:hover { border-color: var(--accent); transform: translateY(-2px); }
 .kort h2 { margin: 0 0 .4rem; }
+.kort .etikett { margin: 0 0 .3rem; font-size: .75rem; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+.kort.aktivt { border-color: var(--accent); }
+.kort.aktivt .etikett { color: var(--accent); }
+.kort.aldre { opacity: .8; }
+.aldre-notis { margin: 0 0 1rem; padding: .6rem .9rem; border-radius: var(--radie); background: var(--draft-bg); color: var(--draft); }
+.aldre-notis a { color: inherit; font-weight: 600; }
 .kort p { margin: 0 0 .6rem; }
 .matt-rad { font-variant-numeric: tabular-nums; color: var(--muted); font-size: .9rem; margin: 0; }
 .chips { list-style: none; padding: 0; margin: .8rem 0 0; display: flex; flex-wrap: wrap; gap: .4rem 1rem; font-size: .88rem; }
