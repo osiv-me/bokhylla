@@ -67,6 +67,16 @@ export function ritaVy(modell, opt = {}) {
       ut.push(`<rect x="${X(r.h0)}" y="${Y(r.v1)}" width="${r.h1 - r.h0}" height="${r.v1 - r.v0}" ${attr}>${titel}</rect>`);
     }
   }
+  // Befintligt i rummet (fönster, element, dörröppning): streckat ovanpå delarna. Visas i översikterna
+  // framifrån/bakifrån, och i alla vyer med `rum: true`. Påverkar inte måtten.
+  const visaRum = opt.rum ?? (!opt.delar && vy.h[0] === 0 && vy.v[0] === 1);
+  ut.push(`</g><g class="rum" font-size="${fs * 0.8}">`);
+  for (const d of visaRum ? modell.rum ?? [] : []) {
+    const [h0, h1] = intervall(d, vy.h), [v0, v1] = intervall(d, vy.v);
+    if (h1 <= H0 || h0 >= H1 || v1 <= V0 || v0 >= V1) continue; // utanför vyn
+    ut.push(`<rect x="${X(h0)}" y="${Y(v1)}" width="${h1 - h0}" height="${v1 - v0}"><title>${esc(d.namn)}</title></rect>`);
+    ut.push(`<text x="${X(h0) + fs * 0.4}" y="${Y(v1) + fs * 1.1}">${esc(d.namn)}</text>`);
+  }
   ut.push(`</g><g class="matt" font-size="${fs}">`);
 
   const pil = fs * 0.35;

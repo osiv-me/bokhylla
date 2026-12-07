@@ -88,5 +88,9 @@ export function validera(modell) {
       fel.push(`Del "${d.id}" har ogiltig profil`);
     }
   }
+  for (const d of modell.rum ?? []) {
+    if (!modell.material[d.material]) fel.push(`Rum "${d.id}" har okänt material "${d.material}"`);
+    if (d.storlek.some((v) => !(v > 0))) fel.push(`Rum "${d.id}" har ogiltig storlek`);
+  }
   return fel;
 }

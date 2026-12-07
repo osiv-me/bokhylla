@@ -153,6 +153,16 @@ export function skapaVisare(container, modell, { onChange } = {}) {
     }
   }
 
+  // Befintligt i rummet (fönster, element, dörröppning): bara som referens, kan inte klickas.
+  for (const d of modell.rum ?? []) {
+    const geo = new THREE.BoxGeometry(...d.storlek.map((v) => v * S));
+    const mesh = new THREE.Mesh(geo, skapaMaterial(modell.material[d.material] ?? {}, false));
+    mesh.receiveShadow = true;
+    mesh.add(new THREE.LineSegments(new THREE.EdgesGeometry(geo), kantMaterial));
+    mesh.position.set(...d.pos.map((p, i) => (p + d.storlek[i] / 2) * S));
+    scene.add(mesh);
+  }
+
   function tillampa(r) {
     const e = r.t * r.t * (3 - 2 * r.t); // smoothstep
     const def = r.def;

@@ -98,6 +98,8 @@ svg.ritning .delar :is(rect, polygon):hover { fill: var(--accent-ljus); }
 svg.ritning .matt line { stroke: #3b6ea8; stroke-width: .8; vector-effect: non-scaling-stroke; }
 svg.ritning .matt line.tick { stroke-width: 1.3; }
 svg.ritning .matt line.hjalp { stroke: #9cb6d6; stroke-dasharray: 3 3; }
+svg.ritning .rum rect { fill: none; stroke: #c2410c; stroke-width: 1.2; stroke-dasharray: 6 4; vector-effect: non-scaling-stroke; }
+svg.ritning .rum text { fill: #c2410c; font-family: system-ui, sans-serif; }
 svg.ritning .matt text { fill: #23517f; font-family: system-ui, sans-serif; font-variant-numeric: tabular-nums; }
 
 .tabell-wrap { overflow-x: auto; background: var(--yta); border: 1px solid var(--linje); border-radius: var(--radie); }

@@ -94,40 +94,83 @@ Skissen visar den högra delen **ovanifrån**: väggen (grön) överst och rumme
   gångjärnen när täckskivan öppnas.
 - **Luften i ytrummet** är ökad från 10 till 40 mm, eftersom gångjärnen sticker in i ytrummet.
 
-## Påhittade mått (rummet är inte uppmätt)
+## Mått mot den uppmätta väggen (2026-12-06)
 
-Allt styrs av konstanterna överst i modellfilen.
+Väggen är uppmätt, se [docs/plats.md](../../plats.md). Fönster, element och dörröppning ligger
+i modellens `rum`-lista och visas streckade i ritningarna. Fönstret syns inte i 3D, eftersom det täcks.
 
-| Mått | Värde | Konstant |
+### Första anpassningen
+
+När måtten lades in krockade TV-delen med fönstret och elementet, hyllbandet blev bara
+169 mm högt och det fanns bara 20 mm fast vägg bakom svängaxeln. Det löses av besluten nedan.
+
+### Beslut (2026-12-06, efter diskussion i chatten)
+
+- **Dörren går upp till taket.** En fast **taklist** (70 mm) löper längs hela väggen och skrivs
+  in mot taket. Dörren, täckskivan och stommen slutar 3 mm under den. Dörren svänger in under
+  listen. Den övre svängtappen sitter i toppskivan bakom listen. Hyllbanden är borttagna.
+- **Listar mot vägg och tak:** en **snedlist** (70 mm vinkelrätt) längs snedtaket, geringsskuren
+  mot taklisten, och en **vägglist** (20 mm) mot knäväggen. Höger sida är ett **trappräcke**.
+  Där är passbiten (44 mm) avslutningen.
+- **Sockel** 80 mm, indragen 40 mm, som tidigare.
+- **Elementet blir kvar** och byggs in i TV-skåpen:
+  - **TV-bänken höjs till 750** (elementets överkant är 635).
+  - TV-skåpen har **ingen baksida**. Elementet nås genom att öppna luckorna.
+  - **Skåpväggar, skåpbotten och hyllplan** (en hylla per skåp) slutar 30 mm framför elementet.
+    Hyllplanen blir därför bara 181 mm djupa.
+  - **Luftintag:** galler i sockeln framför elementet.
+  - **Luftutsläpp:** en 60 mm spalt längs bänkens bakkant med galler, bakom TV:n.
+  - Bänken skruvas fast underifrån, så att den kan lyftas av om elementet ska bytas.
+  - Behövs mer bärighet kan en regel sättas under bänkens bakkant, utanför spalten.
+- **Fönstret täcks.** Det är ett innerfönster (tidigare ytterfönster). Täckskivan är en insatt
+  skiva av MDF 12 mm mellan bänken och toppskivan. Den skruvas, så att fönstret går att nå,
+  och målas på båda sidor, eftersom den syns genom fönstret från andra sidan.
+- **TV:n står på bänken.**
+
+### Mått
+
+| Mått | Värde | Konstant / varifrån |
 |---|---|---|
-| Väggens bredd (följer av delarna) | 4024 | `B` |
-| Takhöjd (plant tak) | 2400 | `H` |
-| Snedtaket möter vänster vägg på höjd | 1500 | `KNA` |
-| Snedtaket når plant tak, från vänster vägg | 730 | `TAK_X` |
+| Väggens bredd | 3405 | `B`, uppmätt |
+| Takhöjd (plant tak) | 2320 | `H`, uppmätt |
+| Snedtaket möter vänster vägg på höjd | 1440 | `KNA`, uppmätt |
+| Snedtaket når plant tak, från vänster vägg | 850 | `TAK_X`, uppmätt |
+| Dörröppning | x 2175–2935, h 2070 | `OPPNING`, uppmätt |
+| Taklist / snedlist / vägglist | 70 / 70 / 20 | `LIST`, `VL` |
+| Svängaxeln (dörrens bakre högra hörn) | x 2955 | öppningens högerkant + 20 (`FAST_BAKOM`) |
+| Hemliga dörren | 1000 × 2237, golv +10 till 2247 | `DORR_B`, under taklisten |
+| TV-bänkens överkant (alla skåp) | 750 | `SKAP_Y` |
+| TV-delens inre bredd | 1414 | det som blir över |
+| Luft framför elementet / spalt i bänken | 30 / 60 | `ELEMENT_LUFT`, `SLITS` |
+| Passbit mot trappräcket | 44 | det som blir över |
 | Vänster sektion (till mellanväggen) | 500 | `VB` |
-| TV-delens inre bredd | 2037 | `TV_INRE` |
-| Hemliga dörrens bredd | 1000 | `DORR_B` |
-| Luft i ytrummet | 40 | `YTRUM_LUFT` |
-| Passbit mot trappräcket | 40 | `PASSBIT` |
-| Skåpens överkant / TV-bänkens höjd | 600 | `SKAP_Y` |
 | Sockel | 80, indragen 40 | `SOCKEL`, `SOCKEL_IN` |
 | Skivtjocklek | 19 (MDF) | `T` |
 
-Hyllbandets underkant räknas fram så att det möter snedtaket precis vid mellanväggen (som i skissen).
+### Kvar att lösa eller mäta
+
+1. **Elementets djup** (antaget 100 mm) och var **termostatventilen** sitter. Ventilen känner
+   av värmen inne i skåpet och kan behöva en fjärrgivare.
+2. **Fönstrets överkant** (antagen 2070). Den spelar mindre roll nu när fönstret täcks.
+3. **Luftflödet:** sockelgallret ger troligen mindre fri yta än tumregeln (ungefär elementets
+   ovansida, ca 800 cm²). Komplettera med luft under luckorna om rummet blir kallt.
+4. **Bara 20 mm fast vägg bakom svängaxeln.** Kontrollera mot beslaget och eventuella dörrfoder.
+5. **Bredden:** 850 + 2530 = 3380 i taket mot 3405 vid golvet. Taklisten och passbiten
+   skrivs in på plats.
+6. **Takets planhet** över dörren: dörren har 3 mm till taklisten. Taklisten måste vara rak,
+   även om taket inte är det.
+7. **Taklisten är 2555 mm lång.** Den skarvas, eller så används en skiva på 2800 mm.
 
 ## Antaganden jag gjort (ändra gärna)
 
-- **Material:** målad vit MDF 19 mm, HDF 3 mm som bakstycke, MDF 12 mm som baksida på dörren (syns från korridoren).
-- **Hyllbandet över dörren är fast** – dörren slutar under det. Det gör dörren lättare och ger ett stabilt överstycke.
-- **Dörrens hyllplan är fasta** (stommen behöver vara styv), vänster sektions två översta hyllplan är snedkapade och därför fasta.
+- **Material:** målad vit MDF 19 mm, HDF 3 mm som bakstycke, MDF 12 mm som baksida på dörren och över fönstret (målas på båda sidor).
+- **Dörrens hyllplan är fasta** (stommen behöver vara styv), vänster sektions översta hyllplan är snedkapat och därför fast.
 - **10 mm luft** under dörren, 3 mm fog runt om.
 - Luckorna på dörren öppnas inte separat i 3D-vyn (de följer med dörren).
 
 ## Öppna frågor
 
-- **Rummets mått:** väggbredd, takhöjd, var snedtaket börjar och dess vinkel.
-- **Dörröppningen i väggen** bakom: bredd och höjd. Dörrstommen (1000 × ca 2100) måste täcka den.
-- **Svängbeslag och hjul:** dörren väger ca 76 kg tom, kanske 150–180 kg med böcker. Hjulen
+- **Svängbeslag och hjul:** dörren väger ca 85 kg tom, kanske 150–180 kg med böcker. Hjulen
   bär den fria änden. Vilket svängbeslag och vilka hjul (fasta och vinklade längs svängen,
   eller svängbara) väljer snickaren? Golvet måste vara jämnt längs hjulens bana (radie ca 1 m).
 - **Dörröppningens högra kant** måste ligga en bit innanför dörrens bakre högra hörn, så att
@@ -135,6 +178,5 @@ Hyllbandets underkant räknas fram så att det möter snedtaket precis vid mella
 - **Täthet/ljud:** en bokhylledörr tätar dåligt. Räcker det, eller behövs tätningslister,
   tröskel – eller en vanlig dörr kvar i öppningen bakom?
 - **Böcker i dörren:** list framkant på hyllplanen så att böcker inte glider ut när den öppnas?
-- **Hyllbandet över TV** är ca 2 m långt utan stöd – behövs en stolpe, förstärkning eller infästning i vägg?
 - **Lås/handtag:** hur öppnas den hemliga dörren (tryckspärr, dold regel, vanligt handtag)?
-- **TV:** storlek och om den ska stå på bänken eller hänga på väggen.
+- **TV:** storlek. Den står på bänken (beslutat 2026-12-06).

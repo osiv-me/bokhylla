@@ -75,6 +75,12 @@ Kapningslistan anger ämnesmåttet längs formens längsta kant – lägg gärna
 | `kapas`    | `false` = tas inte med i kapningslistan. |
 | `notering` | Visas i kapningslistan. Delar med olika notering slås inte ihop. |
 
+## Befintligt i rummet (`rum`)
+
+Fönster, element, dörröppningar o.d. läggs i en egen lista `rum: [del(...), …]` bredvid `delar`.
+De ritas halvgenomskinliga i 3D och streckade i framvyn (i detaljvyer bara med `rum: true`),
+men räknas inte in i totalmått, fria mått eller kapningslistan. Ge dem ett material med `opacitet`.
+
 ## Hur saker härleds
 
 - **Kapningslista:** längd = största måttet, bredd = mellersta, tjocklek = minsta.
