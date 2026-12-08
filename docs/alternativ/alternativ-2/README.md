@@ -25,6 +25,13 @@ Skisser för det här alternativet sparas i [`skisser/`](skisser/) och numreras 
 |----|-------|-------|---------------|----------|
 | – | – | – | Inga egna skisser ännu | – |
 
+## Noterat från fotona (2026-12-07)
+
+- **Ingen ändring behövs för:** foder runt dörröppning och fönster, termostatventilen i
+  elementets högra ände och fönstret till höger om trappräcket.
+- **Elinstallationerna** (strömbrytare på båda sidor om dörröppningen, eluttag vid golvet till
+  höger om den) hamnar bakom hyllan eller i ytrummet. En elektriker tittar på det.
+
 ## Ändringar mot alternativ 1
 
 Inga ännu.
