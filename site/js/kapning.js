@@ -13,19 +13,39 @@ export function kapningslista(modell) {
     const matKey = d.material;
     if (!grupper.has(matKey)) grupper.set(matKey, new Map());
     const rader = grupper.get(matKey);
-    const nyckel = [mm(L), mm(B), mm(T), d.namn, d.notering ?? ''].join('|');
-    const rad = rader.get(nyckel) ?? { namn: d.namn, L, B, T, antal: 0, ids: [], notering: d.notering ?? '' };
+    // Samma mått och material = samma rad, även om delarna heter olika (de kapas likadant).
+    const nyckel = [mm(L), mm(B), mm(T)].join('|');
+    const rad = rader.get(nyckel) ?? { L, B, T, antal: 0, ids: [], delar: [] };
     rad.antal++;
     rad.ids.push(d.id);
+    rad.delar.push(d);
     rader.set(nyckel, rad);
   }
   let nr = 0;
   return [...grupper].map(([material, rader]) => {
+    for (const r of rader.values()) Object.assign(r, radText(r.delar));
     const lista = [...rader.values()].sort((a, b) => b.L - a.L || b.B - a.B);
     for (const r of lista) r.nr = ++nr; // löpnummer, samma i sprängskissen
     const yta = lista.reduce((s, r) => s + (r.L * r.B * r.antal) / 1e6, 0);
     return { material, def: modell.material[material] ?? { namn: material }, rader: lista, yta };
   });
+}
+
+/** Namn och notering för en rad med en eller flera sorters delar. */
+function radText(delar) {
+  const antal = new Map(); // namn → antal
+  for (const d of delar) antal.set(d.namn, (antal.get(d.namn) ?? 0) + 1);
+  const namnen = [...antal.keys()];
+  if (namnen.length === 1) return { namn: namnen[0], notering: [...new Set(delar.map((d) => d.notering ?? ''))].filter(Boolean).join(' ') };
+  // Gemensamt prefix ("Dörr: topp", "Dörr: botten" → "Dörr: topp, botten").
+  const prefix = namnen.every((n) => n.includes(': ') && n.split(': ')[0] === namnen[0].split(': ')[0]) ? namnen[0].split(': ')[0] + ': ' : '';
+  const namn = prefix + namnen.map((n) => n.slice(prefix.length) + (antal.get(n) > 1 ? ` ×${antal.get(n)}` : '')).join(', ');
+  const noteringar = [];
+  for (const n of namnen) {
+    const not = delar.find((d) => d.namn === n && d.notering)?.notering;
+    if (not) noteringar.push(`${n.slice(prefix.length)}: ${not}`);
+  }
+  return { namn, notering: noteringar.join(' ') };
 }
 
 /** Löpnummer → { nr, namn, antal, L, B, T, material, text } för sprängskissens nummer. */

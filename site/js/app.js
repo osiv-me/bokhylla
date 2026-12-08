@@ -54,8 +54,7 @@ async function visaLista() {
   app.innerHTML = `
     <section class="intro">
       <h1>Bokhylla</h1>
-      <p>Här finns de alternativ vi arbetar med. Varje alternativ har en 3D-visualisering,
-      en ritning och en kapningslista. Delar som inte är klara ännu är markerade.</p>
+      <p>Alternativen vi arbetar med. Börja med det aktiva.</p>
     </section>
     <section class="kort-lista">
       ${modeller.length ? '' : '<p class="muted">Inga alternativ upplagda ännu – de kommer snart.</p>'}
@@ -63,13 +62,19 @@ async function visaLista() {
         <a class="kort ${m.id === AKTIVT ? 'aktivt' : 'aldre'}" href="#/${m.id}/visualisering">
           <p class="etikett">${m.id === AKTIVT ? 'Aktivt' : 'Äldre'}</p>
           <h2>${esc(m.namn)}</h2>
-          <p>${esc(m.beskrivning)}</p>
+          <p>${esc(forstaMeningen(m.beskrivning))}</p>
           <p class="matt-rad">${sammanfattning(m)}</p>
           <ul class="chips">
             ${FLIKAR.map((f) => `<li>${f.namn.replace(/^\d\. /, '')} ${chip(status(m, f.id))}</li>`).join('')}
           </ul>
         </a>`).join('')}
     </section>`;
+}
+
+/** Första meningen, så att korten på startsidan blir korta. */
+function forstaMeningen(text = '') {
+  const slut = text.search(/[.!?](\s|$)/);
+  return slut < 0 ? text : text.slice(0, slut + 1);
 }
 
 async function visaAlternativ(id, flik) {

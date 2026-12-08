@@ -154,3 +154,10 @@ Beslut i chatten, ingen skiss.
 - **Klick på ett nummer** (i 3D och i ritningen) visar delens benämning, antal, mått och material.
 - **Under Ritning** finns sprängskissen som två bilder med nummer (framifrån och snett framifrån)
   och en förteckning över numren. De kommer med när man skriver ut, en bild per sida.
+
+### 2026-12-08 – kapningslistan slår ihop delar med samma mått
+
+- Delar med samma mått och material står på en rad, även om de heter olika. Ett exempel är
+  vänstra luckan och dörrens två luckor, "Lucka, Dörr: lucka ×2 – 3 st". Det gäller alla
+  alternativ.
+- Startsidans kort visar bara första meningen av beskrivningen.
