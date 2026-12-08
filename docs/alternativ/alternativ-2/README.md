@@ -120,3 +120,37 @@ Beslut i chatten, ingen skiss.
 - **Luckorna på hemliga dörren** är tänkta vänsterhängd (vänster) och högerhängd (höger). I 3D
   går de inte att öppna var för sig. Det prövades men blev buggigt, så de är fasta delar av
   dörren och följer med när den svänger.
+
+### 2026-12-08 – limfogsskiva furu i stället för MDF
+
+Beslut i chatten, ingen skiss.
+
+- **Stomme, hyllplan, listar och luckor görs i limfogsskiva furu 18 mm** (var MDF 19, målad).
+  Den köps till exempel på Biltema eller Bauhaus. Skivtjockleken `T` är nu 18, och alla mått
+  räknas om från den. Dörrens gavel blir 36 mm.
+- **Skivstorlekar:** limfogsskivor finns oftast 200–600 mm breda och upp till 2400 mm långa.
+  Alla delar ryms. Det bredaste är TV-luckorna, 564 mm, som behöver 600-skivor. Snedlisten
+  kapas ur en smal remsa längs snedtaket.
+- **Bakstyckena är furu-plywood:** 6,5 mm bakom vänster sektion (var HDF 3, stommens djup blir
+  325,5 i stället för 328) och 12 mm i skivan över fönstret och dörrens bakstycke (var MDF 12).
+  Plywood finns i hela skivor (ca 1220 × 2440). Dörrens bakstycke (2237 × 746) ryms i en skiva.
+  Skivan över fönstret (1672 × 1500) gör det inte och behöver en lodrät skarv, helst dold
+  bakom TV:n.
+  Beslutat 2026-12-08.
+
+Öppna frågor:
+
+- Ytbehandling: olja, lack eller vitpigmenterad? Eller målad furu?
+- Massivt trä rör sig med fukten. Stora luckor kan slå sig lite, så det kan behövas
+  gångjärn som går att justera.
+
+### 2026-12-08 – sprängskiss
+
+Önskemål i chatten: en sprängd vy som visar vilka bitar som behövs och hur de sitter ihop.
+
+- Knappen **Sprängskiss** under Visualisering drar isär alla delar. Varje del visar sitt
+  nummer, och numren finns som kolumnen **Nr** i kapningslistan (och i CSV-filen).
+- Hemliga dörren dras ut som en egen modul (`sprang` på dörrens delar).
+- **Klick på ett nummer** (i 3D och i ritningen) visar delens benämning, antal, mått och material.
+- **Under Ritning** finns sprängskissen som två bilder med nummer (framifrån och snett framifrån)
+  och en förteckning över numren. De kommer med när man skriver ut, en bild per sida.

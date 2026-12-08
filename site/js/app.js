@@ -4,7 +4,7 @@
 import { ALTERNATIV, ARKIV, AKTIVT } from '../alternativ/index.js';
 import { status, validera, mm } from './modell.js';
 import { ritaVy, ritaVagg, standardvyer, sammanfattning } from './ritning.js';
-import { kapningslista, somCsv } from './kapning.js';
+import { kapningslista, somCsv, nummerInfo } from './kapning.js';
 
 const app = document.getElementById('app');
 const crumbs = document.getElementById('crumbs');
@@ -117,6 +117,7 @@ async function visaVisualisering(el, m) {
         <div class="grupp" aria-label="Vinklar">
           ${Object.entries(VYNAMN).map(([k, n]) => `<button data-vy="${k}">${n}</button>`).join('')}
           <button id="fritt" class="vaxel" aria-pressed="false" title="Rotera, zooma och panorera fritt med mus eller fingrar">Rör fritt</button>
+          <button id="sprang" class="vaxel" aria-pressed="false" title="Dra isär delarna. Numren är desamma som i kapningslistan.">Sprängskiss</button>
         </div>
         ${rorliga.length ? `
         <div class="grupp" aria-label="Öppna och stäng">
@@ -132,7 +133,8 @@ async function visaVisualisering(el, m) {
   const sattHjalp = (fritt) => {
     hjalp.textContent = (fritt
       ? 'Dra för att rotera, scrolla/nyp för att zooma, högerklick eller två fingrar för att panorera.'
-      : 'Välj en vinkel med knapparna. Tryck på ”Rör fritt” för att själv vrida och zooma.') + klickText;
+      : 'Välj en vinkel med knapparna. Tryck på ”Rör fritt” för att själv vrida och zooma.') + klickText +
+      (hjalp.dataset.sprang ? ' Sprängskiss: numren på delarna är desamma som i kapningslistan.' : '');
   };
   sattHjalp(false);
 
@@ -146,6 +148,14 @@ async function visaVisualisering(el, m) {
   el.querySelectorAll('[data-vy]').forEach((b) => b.addEventListener('click', () => aktivVisare.sattVy(b.dataset.vy)));
   el.querySelectorAll('[data-alla]').forEach((b) => b.addEventListener('click', () => aktivVisare.sattAlla(b.dataset.alla === '1')));
   knappar.forEach((b) => b.addEventListener('click', () => aktivVisare.vaxla(b.dataset.rorlig)));
+  const sprang = el.querySelector('#sprang');
+  sprang.addEventListener('click', () => {
+    const pa = sprang.getAttribute('aria-pressed') !== 'true';
+    sprang.setAttribute('aria-pressed', String(pa));
+    aktivVisare.sattSprang(pa);
+    hjalp.dataset.sprang = pa ? '1' : '';
+    sattHjalp(fritt.getAttribute('aria-pressed') === 'true');
+  });
   const fritt = el.querySelector('#fritt');
   aktivVisare.sattFritt(false);
   fritt.addEventListener('click', () => {
@@ -175,7 +185,66 @@ function visaRitning(el, m) {
       </figure>` : ''}
     <h2>Helhet</h2>
     <div class="ritning-grid">${vyer.map(figur).join('')}</div>
+    <h2>Sprängskiss</h2>
+    <p class="muted liten skarm">Numren är desamma som i kapningslistan. Klicka på ett nummer för att se vilken del det är.</p>
+    <div id="sprang-ritning" class="sprang-grid"><p class="muted">Ritar sprängskissen …</p></div>
     ${detaljer.length ? `<h2>Detaljer</h2><div class="ritning-grid">${detaljer.map(figur).join('')}</div>` : ''}`;
+  ritaSprangskiss(el.querySelector('#sprang-ritning'), m);
+}
+
+/** Sprängskissen som stillbilder med nummer, plus en förteckning över numren (för utskrift). */
+async function ritaSprangskiss(mal, m) {
+  let bilder;
+  try {
+    const { skapaVisare } = await import('./viewer3d.js');
+    const tmp = document.createElement('div');
+    tmp.style.cssText = 'position:absolute;left:-10000px;top:0;width:10px;height:10px';
+    document.body.appendChild(tmp);
+    const v = skapaVisare(tmp, m);
+    bilder = [['fram', 'Framifrån'], ['perspektiv', 'Snett framifrån']].map(([vy, titel]) => ({ titel, ...v.sprangBild(vy) }));
+    v.stang();
+    tmp.remove();
+  } catch (e) {
+    mal.innerHTML = `<p class="muted">Sprängskissen kunde inte ritas (${esc(e.message)}). Se 3D-vyn under Visualisering.</p>`;
+    return;
+  }
+  const info = nummerInfo(m);
+  const figur = (b) => `
+    <figure class="ritning-fig">
+      <figcaption><strong>Sprängskiss, ${esc(b.titel.toLowerCase())}</strong></figcaption>
+      <svg class="sprang-bild" viewBox="0 0 ${b.bredd} ${b.hojd}" role="img" aria-label="Sprängskiss ${esc(b.titel)}">
+        <image href="${b.bild}" width="${b.bredd}" height="${b.hojd}"/>
+        ${b.etiketter.map((e) => `<g class="nr" data-nr="${e.nr}" tabindex="0"><title>${e.nr}. ${esc(info.get(e.nr)?.text ?? '')}</title>
+          <circle cx="${e.x.toFixed(1)}" cy="${e.y.toFixed(1)}" r="19"/>
+          <text x="${e.x.toFixed(1)}" y="${e.y.toFixed(1)}">${e.nr}</text></g>`).join('')}
+      </svg>
+      <p class="sprang-info skarm" hidden></p>
+    </figure>`;
+  mal.innerHTML = `
+    ${bilder.map(figur).join('')}
+    <div class="tabell-wrap"><table class="kapning forteckning">
+      <thead><tr><th class="num">Nr</th><th>Del</th><th class="num">Antal</th><th class="num">Mått (mm)</th><th>Material</th></tr></thead>
+      <tbody>${[...info.values()].map((r) => `
+        <tr data-nr="${r.nr}"><td class="num">${r.nr}</td><td>${esc(r.namn)}</td><td class="num">${r.antal}</td>
+        <td class="num">${mm(r.L)} × ${mm(r.B)} × ${mm(r.T)}</td><td>${esc(r.material)}</td></tr>`).join('')}
+      </tbody>
+    </table></div>`;
+  // Klick på ett nummer: visa benämningen under bilden och markera raden i förteckningen.
+  const valj = (nr, fig) => {
+    const aktiv = fig.querySelector(`.nr.vald[data-nr="${nr}"]`) !== null;
+    mal.querySelectorAll('.vald').forEach((x) => x.classList.remove('vald'));
+    mal.querySelectorAll('.sprang-info').forEach((p) => { p.hidden = true; });
+    if (aktiv) return;
+    mal.querySelectorAll(`[data-nr="${nr}"]`).forEach((x) => x.classList.add('vald'));
+    const p = fig.querySelector('.sprang-info');
+    p.innerHTML = `<strong>${nr}</strong> ${esc(info.get(nr)?.text ?? '')}`;
+    p.hidden = false;
+  };
+  mal.querySelectorAll('g.nr').forEach((g) => {
+    const fig = g.closest('figure');
+    g.addEventListener('click', () => valj(Number(g.dataset.nr), fig));
+    g.addEventListener('keydown', (ev) => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); valj(Number(g.dataset.nr), fig); } });
+  });
 }
 
 function visaKapning(el, m) {
@@ -188,9 +257,9 @@ function visaKapning(el, m) {
     ${grupper.map((g) => `
       <h2>${esc(g.def.namn)} <span class="muted liten">≈ ${g.yta.toFixed(2).replace('.', ',')} m²</span></h2>
       <div class="tabell-wrap"><table class="kapning">
-        <thead><tr><th>Del</th><th class="num">Antal</th><th class="num">Längd</th><th class="num">Bredd</th><th class="num">Tjocklek</th><th>Notering</th></tr></thead>
+        <thead><tr><th class="num">Nr</th><th>Del</th><th class="num">Antal</th><th class="num">Längd</th><th class="num">Bredd</th><th class="num">Tjocklek</th><th>Notering</th></tr></thead>
         <tbody>${g.rader.map((r) => `
-          <tr><td>${esc(r.namn)}</td><td class="num">${r.antal}</td><td class="num">${mm(r.L)}</td>
+          <tr><td class="num">${r.nr}</td><td>${esc(r.namn)}</td><td class="num">${r.antal}</td><td class="num">${mm(r.L)}</td>
           <td class="num">${mm(r.B)}</td><td class="num">${mm(r.T)}</td><td>${esc(r.notering)}</td></tr>`).join('')}
         </tbody>
       </table></div>`).join('')}`;

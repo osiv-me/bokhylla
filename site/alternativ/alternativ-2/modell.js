@@ -2,6 +2,7 @@
 // anpassad till uppmätt vägg). Skisslogg: docs/alternativ/alternativ-2/README.md
 // Historik (skiss 01–02, tidigare beslut): docs/alternativ/alternativ-1/README.md
 // Ändring 2026-12-08: vänstra luckan lika bred som dörrens luckor, vänster sektion smalare.
+// Ändring 2026-12-08: limfogsskiva furu 18 mm i stället för MDF 19, bakstycken och skivan över fönstret i furu-plywood.
 // Ändring 2026-12-08: vägglisten till vänster går från golv till snedtak (50 mm), luckan öppnas mot den.
 // Ändring 2026-12-08: bygget slutar vid dörren. Dörrens högra sida (dubbel, 38 mm) är gaveln mot trappan.
 // Till höger om dörren är väggen fri ända till trappräcket (strömbrytarna syns och nås).
@@ -11,11 +12,11 @@
 import { del, profilDel } from '../../js/modell.js';
 
 // --- Grundmått (mm) ---
-const T = 19;          // skivtjocklek (MDF)
+const T = 18;          // skivtjocklek (limfogsskiva furu)
 const FOG = 3;         // fog runt dörrar/luckor
-const BAK = 3;         // bakstycke (HDF) bakom stommen
+const BAK = 6.5;       // bakstycke (furu-plywood 6,5 mm) bakom stommen
 const DJUP = 350;      // totalt djup inkl. bakstycke och luckor
-const D = DJUP - BAK - T; // stommens djup = 328
+const D = DJUP - BAK - T; // stommens djup = 325,5
 
 // --- Rummet (uppmätt 2026-12-06, docs/plats.md) ---
 const B = 3405;        // väggens bredd längs golvet
@@ -39,7 +40,7 @@ const SLITS = 60;      // luftspalt längs TV-bänkens bakkant
 const FAST_BAKOM = 20; // fast vägg mellan öppningens högerkant och svängaxeln
 const OVER_V = 20;     // dörren täcker öppningen så här långt till vänster
 const DORR_GOLV = 10;  // luft under hemliga dörren
-const TS = 2 * T;      // dörrens högra sida = gaveln mot trappan: två skivor limmade (38 mm), plats för en list
+const TS = 2 * T;      // dörrens högra sida = gaveln mot trappan: två skivor limmade (36 mm), plats för en list
 
 // --- Härledda mått ---
 const k = (H - KNA) / TAK_X;                  // snedtakets lutning (dy/dx)
@@ -86,11 +87,11 @@ const TV_HYLLA_Y = Math.round((SOCKEL + T + SKAP_Y - T) / 2 - T / 2);
 function hyllplan(id, namn, y, x0, x1, extra = {}) {
   const z = [0, D - 20];
   const a = xUnder(y), b = xUnder(y + T);
-  if (b <= x0) return del(id, namn, 'mdf19', [x0, y, 0], [x1 - x0, T, D - 20], extra);
+  if (b <= x0) return del(id, namn, 'furu18', [x0, y, 0], [x1 - x0, T, D - 20], extra);
   const punkter = a >= x0
     ? [[a, y], [x1, y], [x1, y + T], [b, y + T]]
     : [[x0, y], [x1, y], [x1, y + T], [b, y + T], [x0, yUnder(x0)]];
-  return profilDel(id, namn, 'mdf19', punkter, z, { notering: 'Snedkapas mot snedtaket', ...extra });
+  return profilDel(id, namn, 'furu18', punkter, z, { notering: 'Snedkapas mot snedtaket', ...extra });
 }
 
 // Hyllplan i hemliga dörren: jämnt fördelade mellan skåpet och dörrens topp.
@@ -98,8 +99,8 @@ const DORR_HYLLOR = 4;
 const dorrFack = (DY1 - T - SKAP_Y - DORR_HYLLOR * T) / (DORR_HYLLOR + 1);
 const dorrHyllaY = (i) => Math.round(SKAP_Y + (i + 1) * dorrFack + i * T);
 
-const dorr = { rorlig: 'hemlig-dorr' };
-const DB = 12; // dörrens bakstycke och skivan över fönstret (MDF 12, insatta)
+const dorr = { rorlig: 'hemlig-dorr', sprang: [450, 0, 0] }; // sprang: dörren dras ut som en egen modul i sprängskissen
+const DB = 12; // dörrens bakstycke och skivan över fönstret (furu-plywood 12 mm, insatta)
 
 // Vänster sektion: hyllplan jämnt fördelade mellan skåpet och snedtaket vid mellanväggen.
 const V_HYLLOR = 3;
@@ -122,10 +123,10 @@ export default {
   },
 
   material: {
-    mdf19: { namn: 'MDF 19 mm, målad vit', farg: '#f1eee8' },
-    mdf12: { namn: 'MDF 12 mm, målad på båda sidor', farg: '#e9e4da' },
+    furu18: { namn: 'Limfogsskiva furu 18 mm (t.ex. Biltema, Bauhaus)', farg: '#e2c596' },
+    ply12: { namn: 'Furu-plywood 12 mm', farg: '#d9bb8a' },
     galler: { namn: 'Ventilationsgaller (köps)', farg: '#55595e' },
-    hdf3: { namn: 'HDF 3 mm, vit', farg: '#f7f6f2' },
+    ply6: { namn: 'Furu-plywood 6,5 mm', farg: '#dcc08f' },
     el: { namn: 'Eluttag (elektriker)', farg: '#8f969d' },
     stal: { namn: 'Svängbeslag (köps)', farg: '#6f757c' },
     fonster: { namn: 'Fönster (finns)', farg: '#8fc1ea', opacitet: 0.35 },
@@ -166,63 +167,63 @@ export default {
 
   delar: [
     // --- Stomme: sidor och mellanväggar (slutar under toppskivorna) ---
-    profilDel('sida-v', 'Sida vänster (snedkapad)', 'mdf19',
+    profilDel('sida-v', 'Sida vänster (snedkapad)', 'furu18',
       [[VL, 0], [VL + T, 0], [VL + T, yUnder(VL + T)], [VL, yUnder(VL)]], [0, D], { notering: 'Överkant snedkapas' }),
-    profilDel('mellanvagg-1', 'Mellanvägg vänster/TV (snedkapad)', 'mdf19',
+    profilDel('mellanvagg-1', 'Mellanvägg vänster/TV (snedkapad)', 'furu18',
       [[VB, 0], [VB + T, 0], [VB + T, yUnder(VB + T)], [VB, yUnder(VB)]], [0, D], { notering: 'Överkant snedkapas' }),
-    del('mellanvagg-2', 'Mellanvägg TV/dörr', 'mdf19', [XM2, 0, 0], [T, YT, D]),
+    del('mellanvagg-2', 'Mellanvägg TV/dörr', 'furu18', [XM2, 0, 0], [T, YT, D]),
 
     // --- Tak: snedskiva och toppskivor, en listbredd under taket ---
-    profilDel('snedtak', 'Snedskiva under snedtaket', 'mdf19',
+    profilDel('snedtak', 'Snedskiva under snedtaket', 'furu18',
       [[VL, yUnder(VL)], [XS, YT], [XS, yTak(XS)], [VL, yTak(VL)]], [0, D], { notering: 'Ändarna kapas lodrätt' }),
-    del('topp-1', 'Toppskiva', 'mdf19', [XS, YT, 0], [XM2 + SKARV - XS, T, D]),
-    del('topp-2', 'Toppskiva över dörren (bär övre svängtappen)', 'mdf19', [XM2 + SKARV, YT, 0], [XD1 - XM2 - SKARV, T, D],
+    del('topp-1', 'Toppskiva', 'furu18', [XS, YT, 0], [XM2 + SKARV - XS, T, D]),
+    del('topp-2', 'Toppskiva över dörren (bär övre svängtappen)', 'furu18', [XM2 + SKARV, YT, 0], [XD1 - XM2 - SKARV, T, D],
       { notering: 'Övre svängtapp fästs här. Ingen sida under högra änden – skruvas i takbjälkar/reglar.' }),
 
     // --- Listar i framkant: taklist, snedlist och vägglist (inskrivna mot tak/vägg på plats) ---
-    profilDel('taklist', 'Taklist', 'mdf19', [[TAK_X, H], [XD1, H], [XD1, YT], [XS, YT]], [D, T],
+    profilDel('taklist', 'Taklist', 'furu18', [[TAK_X, H], [XD1, H], [XD1, YT], [XS, YT]], [D, T],
       { notering: 'Skrivs in mot taket. Vänster ände geras mot snedlisten, höger ände kant i kant med dörrens gavel.' }),
-    profilDel('snedlist', 'Snedlist', 'mdf19', [[0, KNA], [TAK_X, H], [XS, YT], [0, yUnder(0)]], [D, T],
+    profilDel('snedlist', 'Snedlist', 'furu18', [[0, KNA], [TAK_X, H], [XS, YT], [0, yUnder(0)]], [D, T],
       { notering: 'Skrivs in mot snedtaket. Geras mot taklisten.' }),
-    profilDel('vagglist-v', 'Vägglist mot knäväggen', 'mdf19',
+    profilDel('vagglist-v', 'Vägglist mot knäväggen', 'furu18',
       [[0, 0], [VL, 0], [VL, yUnder(VL)], [0, yUnder(0)]], [D, T],
       { notering: 'Från golvet till snedlisten, skrivs in mot väggen. Ger distans så att vänstra luckan ' +
         'kan öppnas mot väggen. Överkant geras mot snedlisten.' }),
 
     // --- Vänster sektion: skåp + hyllor ---
-    del('v-botten', 'Skåpbotten', 'mdf19', [VL + T, SOCKEL, 0], [VB - VL - T, T, D]),
-    del('v-skaptopp', 'Skåptopp', 'mdf19', [VL + T, SKAP_Y - T, 0], [VB - VL - T, T, D]),
-    del('v-sockel', 'Sockellist', 'mdf19', [VL + T, 0, D - SOCKEL_IN - T], [VB - VL - T, SOCKEL, T]),
+    del('v-botten', 'Skåpbotten', 'furu18', [VL + T, SOCKEL, 0], [VB - VL - T, T, D]),
+    del('v-skaptopp', 'Skåptopp', 'furu18', [VL + T, SKAP_Y - T, 0], [VB - VL - T, T, D]),
+    del('v-sockel', 'Sockellist', 'furu18', [VL + T, 0, D - SOCKEL_IN - T], [VB - VL - T, SOCKEL, T]),
     ...Array.from({ length: V_HYLLOR }, (_, i) => hyllplan(`v-hylla-${i + 1}`, 'Hyllplan vänster', vHyllaY(i), VL + T, VB)),
 
     // --- TV-sektion: skåp med tre luckor, öppna baktill framför elementet, bänk ovanför ---
-    del('tv-botten', 'Skåpbotten TV', 'mdf19', [VB + T, SOCKEL, ZE], [XM2 - VB - T, T, D - ZE],
+    del('tv-botten', 'Skåpbotten TV', 'furu18', [VB + T, SOCKEL, ZE], [XM2 - VB - T, T, D - ZE],
       { notering: 'Slutar framför elementet. Urtag för elementets rör vid högra änden.' }),
-    del('tv-skaptopp', 'TV-bänk (skåptopp)', 'mdf19', [VB + T, SKAP_Y - T, 0], [XM2 - VB - T, T, D],
+    del('tv-skaptopp', 'TV-bänk (skåptopp)', 'furu18', [VB + T, SKAP_Y - T, 0], [XM2 - VB - T, T, D],
       { notering: `Luftspalt ${SLITS} mm längs bakkanten ovanför elementet, galler i spalten. Kabelhål Ø60. ` +
         'Skruvas underifrån så att den kan lyftas av (elementet).' }),
-    del('tv-sockel', 'Sockellist', 'mdf19', [VB + T, 0, D - SOCKEL_IN - T], [XM2 - VB - T, SOCKEL, T],
+    del('tv-sockel', 'Sockellist', 'furu18', [VB + T, 0, D - SOCKEL_IN - T], [XM2 - VB - T, SOCKEL, T],
       { notering: 'Urtag för ventilationsgaller framför elementet' }),
     del('tv-galler-sockel', 'Galler i sockeln (luftintag)', 'galler',
       [ELEMENT.x0, 15, D - SOCKEL_IN], [ELEMENT.x1 - ELEMENT.x0, SOCKEL - 30, 2], { kapas: false }),
     del('tv-galler-bank', 'Galler i bänkens luftspalt (luftutsläpp)', 'galler',
       [ELEMENT.x0 - 20, SKAP_Y, DB], [ELEMENT.x1 - ELEMENT.x0 + 40, 2, SLITS], { kapas: false }),
-    ...[1, 2].map((i) => del(`tv-skapvagg-${i}`, 'Skåpvägg (grund, slutar framför elementet)', 'mdf19',
+    ...[1, 2].map((i) => del(`tv-skapvagg-${i}`, 'Skåpvägg (grund, slutar framför elementet)', 'furu18',
       [tvVaggX(i), SOCKEL + T, ZE], [T, SKAP_Y - SOCKEL - 2 * T, D - ZE])),
-    ...TV_SKAP.map(([x0, x1], i) => del(`tv-hylla-${i + 1}`, 'Hyllplan TV-skåp (grunt)', 'mdf19',
+    ...TV_SKAP.map(([x0, x1], i) => del(`tv-hylla-${i + 1}`, 'Hyllplan TV-skåp (grunt)', 'furu18',
       [x0, TV_HYLLA_Y, ZE], [x1 - x0, T, D - 20 - ZE])),
     del('eluttag', 'Eluttag bakom TV', 'el', [(VB + T + XM2) / 2 - 40, SKAP_Y + 150, DB], [80, 80, 15], { kapas: false }),
 
     // --- Bakstycken ---
-    profilDel('bak-v', 'Bakstycke vänster (snedkapat)', 'hdf3',
+    profilDel('bak-v', 'Bakstycke vänster (snedkapat)', 'ply6',
       [[VL, 0], [VB + SKARV, 0], [VB + SKARV, yTak(VB + SKARV)], [VL, yTak(VL)]], [-BAK, BAK]),
     // Över TV:n: insatt skiva som täcker fönstret. Under bänken ingen baksida (elementet).
-    profilDel('tv-bak', 'Skiva över fönstret (bakom TV)', 'mdf12',
+    profilDel('tv-bak', 'Skiva över fönstret (bakom TV)', 'ply12',
       [[VB + T, SKAP_Y], [XM2, SKAP_Y], [XM2, YT], [XS, YT], [VB + T, yUnder(VB + T)]], [0, DB],
-      { notering: 'Insatt, skruvas (inte lim) så att fönstret går att nå. Syns genom fönstret från andra sidan. Urtag för eluttag.' }),
+      { notering: 'Insatt, skruvas (inte lim) så att fönstret går att nå. Syns genom fönstret från andra sidan. Urtag för eluttag. Bredare än en plywoodskiva (1220): lodrät skarv bakom TV:n.' }),
     // --- Luckor (påliggande) ---
-    del('lucka-v', 'Lucka', 'mdf19', [LV_X0, LUCKA_Y, D], [DL_B, LUCKA_H, T], { rorlig: 'lucka-v', notering: 'Gångjärn mot väggen' }),
-    ...[0, 1, 2].map((i) => del(`lucka-tv${i + 1}`, 'Lucka', 'mdf19', [tvLuckaX(i), LUCKA_Y, D], [TV_LB, LUCKA_H, T],
+    del('lucka-v', 'Lucka', 'furu18', [LV_X0, LUCKA_Y, D], [DL_B, LUCKA_H, T], { rorlig: 'lucka-v', notering: 'Gångjärn mot väggen' }),
+    ...[0, 1, 2].map((i) => del(`lucka-tv${i + 1}`, 'Lucka', 'furu18', [tvLuckaX(i), LUCKA_Y, D], [TV_LB, LUCKA_H, T],
       { rorlig: `lucka-tv${i + 1}` })),
 
     // --- Hemliga dörren: en egen bokhylla som svänger runt bakre högra hörnet, hjul i vänster ände ---
@@ -230,24 +231,24 @@ export default {
     del('dorr-tapp-uppe', 'Svängtapp uppe (i toppskivan)', 'stal', [XD1 - 30, DY1, 0], [30, FOG, 30], { ...dorr, kapas: false }),
     del('dorr-hjul-bak', 'Hjul (bak)', 'hjul', [XD0 + T + 10, 0, 40], [60, SOCKEL, 60], { ...dorr, kapas: false }),
     del('dorr-hjul-fram', 'Hjul (fram)', 'hjul', [XD0 + T + 10, 0, D - SOCKEL_IN - T - 80], [60, SOCKEL, 60], { ...dorr, kapas: false }),
-    del('dorr-sida-v', 'Dörr: sida', 'mdf19', [XD0, DORR_GOLV, 0], [T, DY1 - DORR_GOLV, D], dorr),
-    del('dorr-sida-h', 'Dörr: gavel mot trappan, inre skiva', 'mdf19', [XD1 - TS, DORR_GOLV, 0], [T, DY1 - DORR_GOLV, D],
-      { ...dorr, notering: 'Limmas mot yttre skivan till 38 mm' }),
-    del('dorr-sida-h-yttre', 'Dörr: gavel mot trappan, yttre skiva', 'mdf19', [XD1 - T, DORR_GOLV, 0], [T, DY1 - DORR_GOLV, D],
-      { ...dorr, notering: 'Limmas mot inre skivan till 38 mm. Syns från trappan.' }),
+    del('dorr-sida-v', 'Dörr: sida', 'furu18', [XD0, DORR_GOLV, 0], [T, DY1 - DORR_GOLV, D], dorr),
+    del('dorr-sida-h', 'Dörr: gavel mot trappan, inre skiva', 'furu18', [XD1 - TS, DORR_GOLV, 0], [T, DY1 - DORR_GOLV, D],
+      { ...dorr, notering: `Limmas mot yttre skivan till ${TS} mm` }),
+    del('dorr-sida-h-yttre', 'Dörr: gavel mot trappan, yttre skiva', 'furu18', [XD1 - T, DORR_GOLV, 0], [T, DY1 - DORR_GOLV, D],
+      { ...dorr, notering: `Limmas mot inre skivan till ${TS} mm. Syns från trappan.` }),
     // List på gavelns framkant, i samma plan som luckorna, från skåpen upp till dörrens topp (följer med dörren).
-    del('dorr-gavellist', 'Dörr: list på gavelns framkant', 'mdf19', [XD1 - TS, SKAP_Y, D], [TS, DY1 - SKAP_Y, T],
-      { ...dorr, notering: 'Täcker gavelns framkant (38 mm), som vägglisten till vänster' }),
-    del('dorr-topp', 'Dörr: topp', 'mdf19', [XD0 + T, DY1 - T, DB], [DORR_INRE, T, D - DB], dorr),
-    del('dorr-botten', 'Dörr: botten', 'mdf19', [XD0 + T, SOCKEL, DB], [DORR_INRE, T, D - DB], dorr),
-    del('dorr-skaptopp', 'Dörr: skåptopp', 'mdf19', [XD0 + T, SKAP_Y - T, DB], [DORR_INRE, T, D - DB], dorr),
-    del('dorr-sockel', 'Dörr: sockellist', 'mdf19', [XD0 + T, DORR_GOLV, D - SOCKEL_IN - T], [DORR_INRE, SOCKEL - DORR_GOLV, T], dorr),
+    del('dorr-gavellist', 'Dörr: list på gavelns framkant', 'furu18', [XD1 - TS, SKAP_Y, D], [TS, DY1 - SKAP_Y, T],
+      { ...dorr, notering: `Täcker gavelns framkant (${TS} mm), som vägglisten till vänster` }),
+    del('dorr-topp', 'Dörr: topp', 'furu18', [XD0 + T, DY1 - T, DB], [DORR_INRE, T, D - DB], dorr),
+    del('dorr-botten', 'Dörr: botten', 'furu18', [XD0 + T, SOCKEL, DB], [DORR_INRE, T, D - DB], dorr),
+    del('dorr-skaptopp', 'Dörr: skåptopp', 'furu18', [XD0 + T, SKAP_Y - T, DB], [DORR_INRE, T, D - DB], dorr),
+    del('dorr-sockel', 'Dörr: sockellist', 'furu18', [XD0 + T, DORR_GOLV, D - SOCKEL_IN - T], [DORR_INRE, SOCKEL - DORR_GOLV, T], dorr),
     ...Array.from({ length: DORR_HYLLOR }, (_, i) =>
-      del(`dorr-hylla-${i + 1}`, 'Dörr: hyllplan (fast)', 'mdf19', [XD0 + T, dorrHyllaY(i), DB], [DORR_INRE, T, D - DB], dorr)),
-    del('dorr-bak', 'Dörr: bakstycke', 'mdf12', [XD0 + T, DORR_GOLV, 0], [DORR_INRE, DY1 - DORR_GOLV, DB],
+      del(`dorr-hylla-${i + 1}`, 'Dörr: hyllplan (fast)', 'furu18', [XD0 + T, dorrHyllaY(i), DB], [DORR_INRE, T, D - DB], dorr)),
+    del('dorr-bak', 'Dörr: bakstycke', 'ply12', [XD0 + T, DORR_GOLV, 0], [DORR_INRE, DY1 - DORR_GOLV, DB],
       { ...dorr, notering: 'Insatt mellan sidorna, syns från korridoren' }),
-    del('dorr-lucka-v', 'Dörr: lucka', 'mdf19', [XD0, LUCKA_Y, D], [DL_B, LUCKA_H, T], dorr),
-    del('dorr-lucka-h', 'Dörr: lucka', 'mdf19', [XD0 + DL_B + FOG, LUCKA_Y, D], [DL_B, LUCKA_H, T], dorr),
+    del('dorr-lucka-v', 'Dörr: lucka', 'furu18', [XD0, LUCKA_Y, D], [DL_B, LUCKA_H, T], dorr),
+    del('dorr-lucka-h', 'Dörr: lucka', 'furu18', [XD0 + DL_B + FOG, LUCKA_Y, D], [DL_B, LUCKA_H, T], dorr),
   ],
 
   detaljer: [

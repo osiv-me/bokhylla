@@ -72,6 +72,7 @@ Kapningslistan anger ämnesmåttet längs formens längsta kant – lägg gärna
 | Fält       | Betydelse |
 |------------|-----------|
 | `rorlig`   | id på en grupp i `rorliga`. Delen öppnas/stängs med gruppen. |
+| `sprang`   | `[dx, dy, dz]` mm extra förflyttning i sprängskissen, t.ex. för att dra ut en hel modul (dörren). |
 | `kapas`    | `false` = tas inte med i kapningslistan. |
 | `notering` | Visas i kapningslistan. Delar med olika notering slås inte ihop. |
 
@@ -89,6 +90,10 @@ måttkedjor.
 
 - **Kapningslista:** längd = största måttet, bredd = mellersta, tjocklek = minsta.
   Identiska delar (samma namn, mått, material och notering) slås ihop med antal.
+  Varje rad får ett löpnummer (Nr) som också visas i sprängskissen.
+- **Sprängskiss (3D):** varje del flyttas ut från mitten (i sidled och uppåt) och längs sin
+  tunnaste led (luckor och listar framåt, bakstycken bakåt, sidor åt sidan), plus `sprang`.
+  Ritning-fliken visar sprängskissen som stillbilder med nummer och en förteckning (för utskrift).
 - **Ritning:** vyerna Framifrån, Framifrån utan rörliga delar, Från höger sida och
   Ovanifrån genereras automatiskt. Totalmått ritas alltid. Fria mått ritas mellan
   liggande skivor (hyllplan) och stående skivor (sidor/mittväggar).
