@@ -3,7 +3,7 @@
 //   #/<id>/<flik>         → ett alternativ, flik = visualisering | ritning | kapning
 import { ALTERNATIV, ARKIV, AKTIVT } from '../alternativ/index.js';
 import { status, validera, mm } from './modell.js';
-import { ritaVy, standardvyer, sammanfattning } from './ritning.js';
+import { ritaVy, ritaVagg, standardvyer, sammanfattning } from './ritning.js';
 import { kapningslista, somCsv } from './kapning.js';
 
 const app = document.getElementById('app');
@@ -168,6 +168,11 @@ function visaRitning(el, m) {
     ${status(m, 'ritning').klass === 'draft' ? '<p class="notis">Utkast – mät och kontrollera innan kapning.</p>' : ''}
     <div class="verktygsrad"><span class="muted">Alla mått i mm. Fria mått visas mellan hyllplan och väggar.</span>
       <button onclick="window.print()">Skriv ut</button></div>
+    ${m.vagg ? `<h2>Väggen som den är</h2>
+      <figure class="ritning-fig vagg-fig">
+        <figcaption><strong>Uppmätt vägg, framifrån</strong>${m.vagg.beskrivning ? ` – ${esc(m.vagg.beskrivning)}` : ''}</figcaption>
+        ${ritaVagg(m)}
+      </figure>` : ''}
     <h2>Helhet</h2>
     <div class="ritning-grid">${vyer.map(figur).join('')}</div>
     ${detaljer.length ? `<h2>Detaljer</h2><div class="ritning-grid">${detaljer.map(figur).join('')}</div>` : ''}`;

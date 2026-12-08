@@ -3,7 +3,7 @@
 import { ALTERNATIV, ARKIV, AKTIVT } from '../site/alternativ/index.js';
 import { validera, granser, mm } from '../site/js/modell.js';
 import { kapningslista } from '../site/js/kapning.js';
-import { ritaVy, standardvyer } from '../site/js/ritning.js';
+import { ritaVy, ritaVagg, standardvyer } from '../site/js/ritning.js';
 
 let fel = 0;
 if (AKTIVT && !ALTERNATIV.includes(AKTIVT)) { console.log(`✗ AKTIVT "${AKTIVT}" finns inte i ALTERNATIV`); fel++; }
@@ -14,6 +14,7 @@ for (const id of [...ALTERNATIV, ...ARKIV]) {
   for (const v of [...standardvyer(m), ...(m.detaljer ?? []).filter((d) => !d.bild)]) {
     try { ritaVy(m, v); } catch (e) { problem.push(`Ritning "${v.titel}": ${e.message}`); }
   }
+  if (m.vagg) { try { ritaVagg(m); } catch (e) { problem.push(`Väggritning: ${e.message}`); } }
   const g = granser(m.delar);
   const delar = kapningslista(m).reduce((s, gr) => s + gr.rader.reduce((t, r) => t + r.antal, 0), 0);
   console.log(`${problem.length ? '✗' : '✓'} ${id}: ${m.namn} (${mm(g.storlek[0])}×${mm(g.storlek[1])}×${mm(g.storlek[2])} mm, ${delar} delar att kapa)`);

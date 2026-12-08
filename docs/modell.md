@@ -81,6 +81,10 @@ Fönster, element, dörröppningar o.d. läggs i en egen lista `rum: [del(...), 
 De ritas halvgenomskinliga i 3D och streckade i framvyn (i detaljvyer bara med `rum: true`),
 men räknas inte in i totalmått, fria mått eller kapningslistan. Ge dem ett material med `opacitet`.
 
+Med `vagg: { kontur: [[x, y], …], beskrivning }` (väggens form framifrån, i ordning runt den) visar
+Ritning-fliken först en ritning av väggen som den är uppmätt, med konturen, föremålen i `rum` och
+måttkedjor.
+
 ## Hur saker härleds
 
 - **Kapningslista:** längd = största måttet, bredd = mellersta, tjocklek = minsta.

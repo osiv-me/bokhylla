@@ -1,6 +1,10 @@
 // Alternativ 2 – det aktiva alternativet. Utgår från alternativ 1 (version 2026-12-06,
 // anpassad till uppmätt vägg). Skisslogg: docs/alternativ/alternativ-2/README.md
 // Historik (skiss 01–02, tidigare beslut): docs/alternativ/alternativ-1/README.md
+// Ändring 2026-12-08: vänstra luckan lika bred som dörrens luckor, vänster sektion smalare.
+// Ändring 2026-12-08: vägglisten till vänster går från golv till snedtak (50 mm), luckan öppnas mot den.
+// Ändring 2026-12-08: bygget slutar vid dörren. Dörrens högra sida (dubbel, 38 mm) är gaveln mot trappan.
+// Till höger om dörren är väggen fri ända till trappräcket (strömbrytarna syns och nås).
 // Rummet uppmätt 2026-12-06, se docs/plats.md. Fönster, element och dörröppning ligger i `rum`.
 // Version 2026-12-06: taklist och listar mot vägg/snedtak, dörren till taklisten, högre TV-bänk
 // med öppen baksida framför elementet, fönstret täcks.
@@ -21,21 +25,21 @@ const TAK_X = 850;     // avstånd från vänster vägg där snedtaket når plan
 const FONSTER = { x0: 610, x1: 1630, y0: 820, y1: 2070 }; // överkant ej uppmätt (antagen = dörrens)
 const ELEMENT = { x0: 790, x1: 1670, y0: 135, y1: 635, d: 100 }; // djup ej uppmätt (antaget)
 const OPPNING = { x0: 2175, x1: 2935, h: 2070 };          // dörröppningen mot trappan
+// Trappräcket går ut i rummet från väggens högra ände (x = B). Höjd, längd och tjocklek är antagna – mät.
+const RACKE = { h: 1000, langd: 1500, b: 45 };
 
 const SOCKEL = 80;     // sockelhöjd
 const SOCKEL_IN = 40;  // sockelns indrag från stommens framkant
 const SKAP_Y = 750;    // överkant skåpen nedtill (= TV-bänkens yta), elementets överkant 635 + luft
 const LIST = 70;       // taklistens höjd (och snedlistens bredd vinkelrätt mot snedtaket)
-const VL = 20;         // vägglist mot knäväggen till vänster
+const VL = 50;         // vägglist mot knäväggen, golv till snedtak: distans så att vänstra luckan kan öppnas mot väggen
 const ELEMENT_LUFT = 30; // luft mellan elementets framsida och skåpväggar/hyllplan
 const SLITS = 60;      // luftspalt längs TV-bänkens bakkant
 
-const VB = 500;        // vänster sektion: x för mellanväggen mot TV-delen
-const DORR_B = 1000;   // hemliga dörrens bredd (stommen)
 const FAST_BAKOM = 20; // fast vägg mellan öppningens högerkant och svängaxeln
-const DORR_GOLV = 10;  // luft under hemliga dörren och täckskivan
-const YTRUM_LUFT = 40; // luft i ytrummet när dörren står öppen (gångjärnen till täckskivan sticker in ~20–30 mm)
-const GANGJARN_N = 5;  // dolda gångjärn på täckskivan
+const OVER_V = 20;     // dörren täcker öppningen så här långt till vänster
+const DORR_GOLV = 10;  // luft under hemliga dörren
+const TS = 2 * T;      // dörrens högra sida = gaveln mot trappan: två skivor limmade (38 mm), plats för en list
 
 // --- Härledda mått ---
 const k = (H - KNA) / TAK_X;                  // snedtakets lutning (dy/dx)
@@ -52,15 +56,18 @@ const ZE = ELEMENT_Z + ELEMENT_LUFT;          // skåpväggar och hyllplan i TV-
 
 // Dörren placeras efter dörröppningen: svängaxeln (bakre högra hörnet) strax höger om öppningen.
 const XD1 = OPPNING.x1 + FAST_BAKOM; // hemliga dörrens högra kant – svängaxeln sitter i bakre hörnet här
-const XD0 = XD1 - DORR_B;       // hemliga dörrens vänstra kant
+const XD0 = OPPNING.x0 - OVER_V; // hemliga dörrens vänstra kant
+const DORR_B = XD1 - XD0;       // hemliga dörrens bredd: bara öppningen + 20 mm på var sida
+const DL_B = (DORR_B - FOG) / 2; // luckorna på hemliga dörren
+// Vänster sektion: vänstra luckan börjar en fog från vägglisten och är lika bred som luckorna på
+// hemliga dörren. Mellanväggen mot TV-delen placeras så att luckan slutar mitt på den − FOG/2.
+const LV_X0 = VL + FOG;
+const VB = LV_X0 + DL_B + FOG / 2 - T / 2;
 const XM2 = XD0 - FOG - T;      // mellanvägg mellan TV-delen och dörren
 const TV_INRE = XM2 - VB - T;   // TV-delens inre bredd (det som blir över)
-// Ytrummet till höger: dörren svänger runt bakre högra hörnet och står då vinkelrätt mot
-// väggen med hela sitt djup (stomme + luckor) i ytrummet.
-const YTRUM = D + T + YTRUM_LUFT;
-const XH = XD1 + YTRUM;         // högra sidans vänsterkant (ytrummets högra vägg)
-const PASSBIT = B - XH - T;     // passbit mot trappräcket – det som blir kvar, anpassas på plats
-const TACK_X0 = XD1 + FOG;      // täckskivans vänsterkant
+const DORR_INRE = DORR_B - T - TS; // dörrens inre bredd (mellan sidorna)
+// Öppen står dörren vinkelrätt mot väggen till höger om axeln, med hela sitt djup (stomme + luckor).
+const FRITT_OPPEN = B - (XD1 + D + T); // kvar mellan öppen dörr och trappräcket
 const DY1 = YT - FOG;           // överkant hemliga dörren: 3 mm under taklisten
 const SKARV = 10;               // bakstyckenas skarvar ligger 10 mm in på mellanväggarna
 
@@ -71,7 +78,6 @@ const TV_X0 = VB + T / 2 + FOG / 2;                 // första TV-luckans vänst
 const TV_X1 = XM2 + T;                              // sista TV-luckans högerkant
 const TV_LB = (TV_X1 - TV_X0 - 2 * FOG) / 3;        // TV-luckornas bredd
 const tvLuckaX = (i) => TV_X0 + i * (TV_LB + FOG);
-const DL_B = (DORR_B - FOG) / 2;                    // luckorna på hemliga dörren
 const tvVaggX = (i) => tvLuckaX(i) - FOG / 2 - T / 2; // skåpväggarna mellan TV-luckorna (i = 1, 2)
 const TV_SKAP = [[VB + T, tvVaggX(1)], [tvVaggX(1) + T, tvVaggX(2)], [tvVaggX(2) + T, XM2]];
 const TV_HYLLA_Y = Math.round((SOCKEL + T + SKAP_Y - T) / 2 - T / 2);
@@ -106,7 +112,7 @@ export default {
   beskrivning:
     'Platsbyggd vägg under snedtak: hyllor till vänster, öppen TV-yta i mitten och en bokhylla till höger ' +
     'som öppnas som en hemlig dörr till korridoren. Dörren svänger runt sitt bakre hörn, rullar på hjul ' +
-    'och ställer sig i ett dolt ytrum bakom en täckskiva. Skåp med luckor nedtill, öppna baktill framför elementet. ' +
+    'och ställer sig vinkelrätt ut i rummet, bredvid trappräcket. Bygget slutar vid dörren, vars gavel vetter mot trappan. Skåp med luckor nedtill, öppna baktill framför elementet. ' +
     'Taklist och listar mot vägg och snedtak. Rummet är uppmätt 2026-12-06 – fönstret täcks, element och dörröppning visas genomskinliga.',
 
   status: {
@@ -125,25 +131,37 @@ export default {
     fonster: { namn: 'Fönster (finns)', farg: '#8fc1ea', opacitet: 0.35 },
     element: { namn: 'Element (finns)', farg: '#c9cdd2', opacitet: 0.6 },
     oppning: { namn: 'Dörröppning (finns)', farg: '#5b4a3a', opacitet: 0.35 },
+    racke: { namn: 'Trappräcke (finns)', farg: '#b98a5a', opacitet: 0.9 },
+    spjalor: { namn: 'Trappräckets spjälor (finns)', farg: '#ffffff', opacitet: 0.45 },
     hjul: { namn: 'Hjul (köps)', farg: '#3c3f44' },
   },
 
   rorliga: [
-    // Täckskivan öppnas först (gångjärn mot högra sidan), sedan svänger dörren in i ytrummet.
-    { id: 'tackskiva', namn: 'Täckskiva ytrum', typ: 'gangjarn', axel: 'y', pivot: [XH + T, 0, D + T], vinkel: 90 },
     // Dörren svänger runt sitt bakre högra hörn; vänstra änden går ut i rummet på hjul.
     { id: 'hemlig-dorr', namn: 'Hemlig dörr', typ: 'gangjarn', axel: 'y', pivot: [XD1, 0, 0], vinkel: 90 },
-    { id: 'lucka-v', namn: 'Lucka vänster', typ: 'gangjarn', axel: 'y', pivot: [1, 0, D], vinkel: -100 },
-    { id: 'lucka-tv1', namn: 'TV-lucka 1', typ: 'gangjarn', axel: 'y', pivot: [tvLuckaX(0), 0, D], vinkel: -100 },
-    { id: 'lucka-tv2', namn: 'TV-lucka 2', typ: 'gangjarn', axel: 'y', pivot: [tvLuckaX(1), 0, D], vinkel: -100 },
-    { id: 'lucka-tv3', namn: 'TV-lucka 3', typ: 'gangjarn', axel: 'y', pivot: [TV_X1, 0, D], vinkel: 100 },
+    { id: 'lucka-v', namn: 'Lucka vänster', typ: 'gangjarn', axel: 'y', pivot: [LV_X0, 0, D + T], vinkel: -95 },
+    // TV-lucka 1 och 2 har gångjärnen på samma skåpvägg: 90° så att de inte går i varandra öppna samtidigt.
+    { id: 'lucka-tv1', namn: 'TV-lucka 1', typ: 'gangjarn', axel: 'y', pivot: [tvLuckaX(0) + TV_LB, 0, D + T], vinkel: 90 }, // högerhängd
+    { id: 'lucka-tv2', namn: 'TV-lucka 2', typ: 'gangjarn', axel: 'y', pivot: [tvLuckaX(1), 0, D + T], vinkel: -90 },
+    { id: 'lucka-tv3', namn: 'TV-lucka 3', typ: 'gangjarn', axel: 'y', pivot: [TV_X1, 0, D + T], vinkel: 100 },
   ],
+
+  // Väggen som den är uppmätt (framifrån): kontur för ritningen "Väggen som den är".
+  vagg: {
+    kontur: [[0, 0], [B, 0], [B, H], [TAK_X, H], [0, KNA]],
+    beskrivning: 'Uppmätt 2026-12-06 (docs/plats.md). Vänster: knävägg och snedtak. Höger: trappräcke. ' +
+      `Taket mätte ${TAK_X} + 2530 = ${TAK_X + 2530} mm mot ${B} mm vid golvet – kontrollera. ` +
+      'Fönstrets överkant, elementets djup och trappräcket är inte uppmätta. Strömbrytare och eluttag är inte inlagda.',
+  },
 
   // Det som redan finns på väggen (väggplanet ligger vid z = -BAK). Fönstret och öppningen täcks.
   rum: [
-    del('fonster', 'Fönster', 'fonster', [FONSTER.x0, FONSTER.y0, -BAK - 10], [FONSTER.x1 - FONSTER.x0, FONSTER.y1 - FONSTER.y0, 10]),
+    del('fonster', 'Fönster (överkant antagen)', 'fonster', [FONSTER.x0, FONSTER.y0, -BAK - 10], [FONSTER.x1 - FONSTER.x0, FONSTER.y1 - FONSTER.y0, 10]),
     del('element', 'Element', 'element', [ELEMENT.x0, ELEMENT.y0, -BAK], [ELEMENT.x1 - ELEMENT.x0, ELEMENT.y1 - ELEMENT.y0, ELEMENT.d]),
     del('oppning', 'Dörröppning', 'oppning', [OPPNING.x0, 0, -BAK - 10], [OPPNING.x1 - OPPNING.x0, OPPNING.h, 10]),
+    // Trappräcket: ledstång överst och spjälorna som en genomskinlig skiva under (mått antagna).
+    del('racke-ledstang', 'Trappräcke, ledstång (antagen)', 'racke', [B, RACKE.h - RACKE.b, -BAK], [RACKE.b, RACKE.b, RACKE.langd]),
+    del('racke-spjalor', 'Trappräcke, spjälor (antagna)', 'spjalor', [B, 0, -BAK], [RACKE.b, RACKE.h - RACKE.b, RACKE.langd]),
   ],
 
   delar: [
@@ -153,25 +171,23 @@ export default {
     profilDel('mellanvagg-1', 'Mellanvägg vänster/TV (snedkapad)', 'mdf19',
       [[VB, 0], [VB + T, 0], [VB + T, yUnder(VB + T)], [VB, yUnder(VB)]], [0, D], { notering: 'Överkant snedkapas' }),
     del('mellanvagg-2', 'Mellanvägg TV/dörr', 'mdf19', [XM2, 0, 0], [T, YT, D]),
-    del('sida-h', 'Sida höger (bär täckskivan)', 'mdf19', [XH, 0, 0], [T, YT, D]),
-    del('passbit-h', 'Passbit mot trappräcket', 'mdf19', [XH + T, 0, D - T], [PASSBIT, YT, T],
-      { notering: 'Anpassas mot trappräcket på plats. Ger plats för täckskivans gångjärn.' }),
 
     // --- Tak: snedskiva och toppskivor, en listbredd under taket ---
     profilDel('snedtak', 'Snedskiva under snedtaket', 'mdf19',
       [[VL, yUnder(VL)], [XS, YT], [XS, yTak(XS)], [VL, yTak(VL)]], [0, D], { notering: 'Ändarna kapas lodrätt' }),
     del('topp-1', 'Toppskiva', 'mdf19', [XS, YT, 0], [XM2 + SKARV - XS, T, D]),
-    del('topp-2', 'Toppskiva (bär dörrens övre svängtapp)', 'mdf19', [XM2 + SKARV, YT, 0], [XH + T - XM2 - SKARV, T, D],
-      { notering: 'Övre svängtapp för dörren fästs här. Förankras i taket.' }),
+    del('topp-2', 'Toppskiva över dörren (bär övre svängtappen)', 'mdf19', [XM2 + SKARV, YT, 0], [XD1 - XM2 - SKARV, T, D],
+      { notering: 'Övre svängtapp fästs här. Ingen sida under högra änden – skruvas i takbjälkar/reglar.' }),
 
     // --- Listar i framkant: taklist, snedlist och vägglist (inskrivna mot tak/vägg på plats) ---
-    profilDel('taklist', 'Taklist', 'mdf19', [[TAK_X, H], [B, H], [B, YT], [XS, YT]], [D, T],
-      { notering: 'Skrivs in mot taket. Vänster ände geras mot snedlisten. Skarvas om längre än skivan.' }),
+    profilDel('taklist', 'Taklist', 'mdf19', [[TAK_X, H], [XD1, H], [XD1, YT], [XS, YT]], [D, T],
+      { notering: 'Skrivs in mot taket. Vänster ände geras mot snedlisten, höger ände kant i kant med dörrens gavel.' }),
     profilDel('snedlist', 'Snedlist', 'mdf19', [[0, KNA], [TAK_X, H], [XS, YT], [0, yUnder(0)]], [D, T],
       { notering: 'Skrivs in mot snedtaket. Geras mot taklisten.' }),
     profilDel('vagglist-v', 'Vägglist mot knäväggen', 'mdf19',
-      [[0, SKAP_Y], [VL, SKAP_Y], [VL, yUnder(VL)], [0, yUnder(0)]], [D, T],
-      { notering: 'Skrivs in mot väggen. Överkant geras mot snedlisten.' }),
+      [[0, 0], [VL, 0], [VL, yUnder(VL)], [0, yUnder(0)]], [D, T],
+      { notering: 'Från golvet till snedlisten, skrivs in mot väggen. Ger distans så att vänstra luckan ' +
+        'kan öppnas mot väggen. Överkant geras mot snedlisten.' }),
 
     // --- Vänster sektion: skåp + hyllor ---
     del('v-botten', 'Skåpbotten', 'mdf19', [VL + T, SOCKEL, 0], [VB - VL - T, T, D]),
@@ -204,19 +220,8 @@ export default {
     profilDel('tv-bak', 'Skiva över fönstret (bakom TV)', 'mdf12',
       [[VB + T, SKAP_Y], [XM2, SKAP_Y], [XM2, YT], [XS, YT], [VB + T, yUnder(VB + T)]], [0, DB],
       { notering: 'Insatt, skruvas (inte lim) så att fönstret går att nå. Syns genom fönstret från andra sidan. Urtag för eluttag.' }),
-    del('bak-ytrum', 'Bakstycke ytrum', 'hdf3', [XD1, 0, -BAK], [XH + T - XD1, YT + T, BAK],
-      { notering: 'Vänsterkant ska ligga utanför dörröppningen' }),
-
-    // --- Ytrummet: tomt ner till golvet, döljs av en täckskiva från golv till tak ---
-    del('tackskiva', 'Täckskiva ytrum (golv–taklist)', 'mdf19', [TACK_X0, DORR_GOLV, D], [XH + T - TACK_X0, YT - FOG - DORR_GOLV, T],
-      { rorlig: 'tackskiva', notering: `${GANGJARN_N} dolda gångjärn mot högra sidan, tryck-öppna-beslag, inget handtag` }),
-    // Dolda gångjärn (kopphängsel) på högra sidans insida – syns inte när täckskivan är stängd.
-    ...Array.from({ length: GANGJARN_N }, (_, i) => del(`tack-gangjarn-${i + 1}`, 'Dolt gångjärn', 'stal',
-      [XH - 25, Math.round(150 + i * (YT - 400) / (GANGJARN_N - 1)), D - 50], [25, 50, 50], { kapas: false })),
-    del('tack-tryckoppna', 'Tryck-öppna-beslag', 'stal', [XD1 + 2 * FOG, 1100, D - 40], [25, 40, 40], { kapas: false }),
-
     // --- Luckor (påliggande) ---
-    del('lucka-v', 'Lucka', 'mdf19', [1, LUCKA_Y, D], [TV_X0 - FOG - 1, LUCKA_H, T], { rorlig: 'lucka-v' }),
+    del('lucka-v', 'Lucka', 'mdf19', [LV_X0, LUCKA_Y, D], [DL_B, LUCKA_H, T], { rorlig: 'lucka-v', notering: 'Gångjärn mot väggen' }),
     ...[0, 1, 2].map((i) => del(`lucka-tv${i + 1}`, 'Lucka', 'mdf19', [tvLuckaX(i), LUCKA_Y, D], [TV_LB, LUCKA_H, T],
       { rorlig: `lucka-tv${i + 1}` })),
 
@@ -226,14 +231,20 @@ export default {
     del('dorr-hjul-bak', 'Hjul (bak)', 'hjul', [XD0 + T + 10, 0, 40], [60, SOCKEL, 60], { ...dorr, kapas: false }),
     del('dorr-hjul-fram', 'Hjul (fram)', 'hjul', [XD0 + T + 10, 0, D - SOCKEL_IN - T - 80], [60, SOCKEL, 60], { ...dorr, kapas: false }),
     del('dorr-sida-v', 'Dörr: sida', 'mdf19', [XD0, DORR_GOLV, 0], [T, DY1 - DORR_GOLV, D], dorr),
-    del('dorr-sida-h', 'Dörr: sida', 'mdf19', [XD1 - T, DORR_GOLV, 0], [T, DY1 - DORR_GOLV, D], dorr),
-    del('dorr-topp', 'Dörr: topp', 'mdf19', [XD0 + T, DY1 - T, DB], [DORR_B - 2 * T, T, D - DB], dorr),
-    del('dorr-botten', 'Dörr: botten', 'mdf19', [XD0 + T, SOCKEL, DB], [DORR_B - 2 * T, T, D - DB], dorr),
-    del('dorr-skaptopp', 'Dörr: skåptopp', 'mdf19', [XD0 + T, SKAP_Y - T, DB], [DORR_B - 2 * T, T, D - DB], dorr),
-    del('dorr-sockel', 'Dörr: sockellist', 'mdf19', [XD0 + T, DORR_GOLV, D - SOCKEL_IN - T], [DORR_B - 2 * T, SOCKEL - DORR_GOLV, T], dorr),
+    del('dorr-sida-h', 'Dörr: gavel mot trappan, inre skiva', 'mdf19', [XD1 - TS, DORR_GOLV, 0], [T, DY1 - DORR_GOLV, D],
+      { ...dorr, notering: 'Limmas mot yttre skivan till 38 mm' }),
+    del('dorr-sida-h-yttre', 'Dörr: gavel mot trappan, yttre skiva', 'mdf19', [XD1 - T, DORR_GOLV, 0], [T, DY1 - DORR_GOLV, D],
+      { ...dorr, notering: 'Limmas mot inre skivan till 38 mm. Syns från trappan.' }),
+    // List på gavelns framkant, i samma plan som luckorna, från skåpen upp till dörrens topp (följer med dörren).
+    del('dorr-gavellist', 'Dörr: list på gavelns framkant', 'mdf19', [XD1 - TS, SKAP_Y, D], [TS, DY1 - SKAP_Y, T],
+      { ...dorr, notering: 'Täcker gavelns framkant (38 mm), som vägglisten till vänster' }),
+    del('dorr-topp', 'Dörr: topp', 'mdf19', [XD0 + T, DY1 - T, DB], [DORR_INRE, T, D - DB], dorr),
+    del('dorr-botten', 'Dörr: botten', 'mdf19', [XD0 + T, SOCKEL, DB], [DORR_INRE, T, D - DB], dorr),
+    del('dorr-skaptopp', 'Dörr: skåptopp', 'mdf19', [XD0 + T, SKAP_Y - T, DB], [DORR_INRE, T, D - DB], dorr),
+    del('dorr-sockel', 'Dörr: sockellist', 'mdf19', [XD0 + T, DORR_GOLV, D - SOCKEL_IN - T], [DORR_INRE, SOCKEL - DORR_GOLV, T], dorr),
     ...Array.from({ length: DORR_HYLLOR }, (_, i) =>
-      del(`dorr-hylla-${i + 1}`, 'Dörr: hyllplan (fast)', 'mdf19', [XD0 + T, dorrHyllaY(i), DB], [DORR_B - 2 * T, T, D - DB], dorr)),
-    del('dorr-bak', 'Dörr: bakstycke', 'mdf12', [XD0 + T, DORR_GOLV, 0], [DORR_B - 2 * T, DY1 - DORR_GOLV, DB],
+      del(`dorr-hylla-${i + 1}`, 'Dörr: hyllplan (fast)', 'mdf19', [XD0 + T, dorrHyllaY(i), DB], [DORR_INRE, T, D - DB], dorr)),
+    del('dorr-bak', 'Dörr: bakstycke', 'mdf12', [XD0 + T, DORR_GOLV, 0], [DORR_INRE, DY1 - DORR_GOLV, DB],
       { ...dorr, notering: 'Insatt mellan sidorna, syns från korridoren' }),
     del('dorr-lucka-v', 'Dörr: lucka', 'mdf19', [XD0, LUCKA_Y, D], [DL_B, LUCKA_H, T], dorr),
     del('dorr-lucka-h', 'Dörr: lucka', 'mdf19', [XD0 + DL_B + FOG, LUCKA_Y, D], [DL_B, LUCKA_H, T], dorr),
@@ -252,23 +263,23 @@ export default {
       titel: 'Hemliga dörren framifrån',
       beskrivning: 'Dörren är en egen stomme med svängtapp i bakre högra hörnet (golv och toppskiva) och hjul ' +
         `under vänster ände. Den går upp till taklisten med ${FOG} mm fog och svänger in under den. ` +
-        `Till höger ytrummet bakom täckskivan. 10 mm luft mot golvet. ` +
+        `Gaveln mot trappan är ${TS} mm. 10 mm luft mot golvet. ` +
         `Streckat: dörröppningen ${OPPNING.x1 - OPPNING.x0} × ${OPPNING.h} mm. Dörren täcker den med ` +
         `${OPPNING.x0 - XD0} mm till vänster och ${FAST_BAKOM} mm till höger.`,
       vy: 'fram',
       rum: true,
-      delar: ['mellanvagg-2', 'sida-h', 'passbit-h', 'topp-2', 'tackskiva', 'dorr-sida-v', 'dorr-sida-h', 'dorr-topp', 'dorr-botten',
+      delar: ['mellanvagg-2', 'topp-2', 'dorr-sida-v', 'dorr-sida-h', 'dorr-sida-h-yttre', 'dorr-gavellist', 'dorr-topp', 'dorr-botten',
         'dorr-skaptopp', 'dorr-sockel', 'dorr-hylla-1', 'dorr-hylla-2', 'dorr-hylla-3', 'dorr-hylla-4',
         'dorr-lucka-v', 'dorr-lucka-h'],
     },
     {
-      titel: 'Hemliga dörren och ytrummet ovanifrån',
-      beskrivning: 'Dörren svänger 90° runt bakre högra hörnet in i ytrummet. Ytrummet = dörrens djup inkl. luckor ' +
-        `+ ${YTRUM_LUFT} mm luft för gångjärnen = ${YTRUM} mm inre bredd. Täckskivan öppnas först (dolda gångjärn, ` +
-        'tryck-öppna) och ställer sig längs högersidan. Passbit mot trappräcket.',
+      titel: 'Hemliga dörren ovanifrån',
+      beskrivning: `Dörren svänger 90° runt sitt bakre högra hörn och står då vinkelrätt ut i rummet (${DORR_B} mm), med gaveln mot väggen. ` +
+        `Gaveln mot trappan är ${TS} mm (två skivor) med en list på framkanten. Öppen tar dörren ${D + T} mm av väggen till höger om axeln, ` +
+        `och det blir ${Math.round(FRITT_OPPEN)} mm kvar till trappräcket.`,
       vy: 'ovan',
       friaMatt: false,
-      delar: ['mellanvagg-2', 'sida-h', 'passbit-h', 'tackskiva', 'tack-gangjarn-1', 'dorr-tapp-nere', 'dorr-hjul-bak', 'dorr-hjul-fram', 'dorr-sida-v', 'dorr-sida-h', 'dorr-skaptopp', 'dorr-bak',
+      delar: ['mellanvagg-2', 'dorr-tapp-nere', 'dorr-hjul-bak', 'dorr-hjul-fram', 'dorr-sida-v', 'dorr-sida-h', 'dorr-sida-h-yttre', 'dorr-gavellist', 'dorr-skaptopp', 'dorr-bak',
         'dorr-lucka-v', 'dorr-lucka-h'],
     },
     {

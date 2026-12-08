@@ -34,4 +34,89 @@ Skisser för det här alternativet sparas i [`skisser/`](skisser/) och numreras 
 
 ## Ändringar mot alternativ 1
 
-Inga ännu.
+### 2026-12-08 – ytrummet öppet, ritning av väggen
+
+Beslut i chatten, ingen skiss.
+
+- **Ingen täckskiva till höger.** Ytrummet där dörren svänger in står öppet. Strömbrytarna
+  bredvid dörröppningen behöver då inte flyttas. Borttaget: täckskivan, dess 5 dolda gångjärn
+  och tryck-öppna-beslaget, och bakstycket i ytrummet, så att väggen och strömbrytarna syns.
+  Högersidan och passbiten mot trappräcket är kvar. De avslutar ytrummet och bär
+  toppskivan och taklisten.
+- **Eluttaget vid golvet** i ytrummet kan behöva flyttas, så att dörren inte slår i det när den
+  står öppen. En elektriker tittar på det.
+- **Ny ritning "Väggen som den är"** först under Ritning: den uppmätta väggen framifrån med
+  snedtak, fönster, element och dörröppning, och alla mått vi tagit. Den ritas från samma
+  mått som modellen (`vagg` och `rum` i modellfilen).
+
+### 2026-12-08 – bygget slutar vid dörren
+
+Beslut i chatten, ingen skiss. Ersätter "öppet ytrum" ovan.
+
+- **Bygget slutar vid dörren.** Ytrummets högersida och passbiten mot trappräcket är borttagna.
+  Väggen till höger om dörren (ca 450 mm till trappräcket) är fri. Bygget är 2955 mm brett.
+- **Dörrens högra sida är gaveln mot trappan:** två skivor MDF 19 limmade till 38 mm, så att
+  en list kan sättas på den. Svängaxeln sitter kvar i gavelns bakre yttre hörn, 20 mm höger
+  om dörröppningen. Dörrens inre bredd minskar (se nedan).
+- **Öppen** står dörren vinkelrätt ut i rummet (800 mm efter ändringen nedan), parallellt med trappräcket, med gaveln
+  mot väggen. Den tar 347 mm av väggen till höger om axeln, och det blir 103 mm kvar till
+  trappräcket.
+- **Toppskivan och taklisten** slutar kant i kant med gaveln. Toppskivan har ingen sida under
+  högra änden och bär den övre svängtappen. Den måste skruvas i takbjälkar eller reglar.
+
+Svar och beslut (2026-12-08):
+
+- **Listen sitter på gavelns framkant.** Den är 38 × 19 mm, i samma plan som luckorna, och går
+  från skåpen upp till dörrens topp. Den följer med dörren. Svängaxeln ligger kvar.
+- **Infästningen av toppskivan** i taket löser snickaren.
+- **Trappräcket** ligger med som referens (bara i 3D). Höjd 1000, längd 1500 och tjocklek 45 är
+  **antagna**. Mät dem, särskilt hur långt räcket går ut i rummet: den öppna dörren står
+  bredvid det.
+- **Eluttaget vid golvet** sänks in eller flyttas, så att dörren inte slår i det. Det löses med
+  elektrikern. Att dörren täcker strömbrytarna när den står öppen gör inget, eftersom den
+  sällan öppnas.
+
+### 2026-12-08 – dörren täcker bara öppningen
+
+Beslut i chatten, ingen skiss.
+
+- **Hemliga dörren är 800 mm bred** (var 1000). Det är dörröppningen (760) plus 20 mm på var
+  sida (`OVER_V` och `FAST_BAKOM`). Bredden räknas fram från öppningen. Dörrens inre bredd
+  blir 743 mm och luckorna 398,5 mm.
+- **TV-delen blir 200 mm bredare** (1614 mm inre bredd). Den har kvar tre luckor, nu 545 mm
+  breda. Bygget är fortfarande 2955 mm brett.
+- Dörren blir lättare och står 800 mm ut i rummet när den är öppen.
+
+### 2026-12-08 – vänstra luckan lika bred som dörrens luckor
+
+Beslut i chatten, ingen skiss.
+
+- **Vänstra luckan är 398,5 mm**, lika bred som luckorna på hemliga dörren (var 507 mm).
+  Mellanväggen mot TV-delen räknas fram från dörrluckornas bredd (`VB`).
+- **Vänster sektion blir smalare,** med inre bredd 352,5 mm (var ca 460). De tre hyllplanen är
+  kvar. Det översta blir ca 245 mm brett, eftersom snedtaket kapar det.
+- **TV-delen blir 108,5 mm bredare** (1722,5 mm inre bredd). Den har kvar tre luckor, nu 581 mm
+  breda.
+
+### 2026-12-08 – vägglist från golv till snedtak
+
+Beslut i chatten, ingen skiss.
+
+- **Vägglisten mot knäväggen går från golvet till snedlisten** och är 50 mm bred (var 20 mm och
+  bara ovanför skåpen). Den skrivs in mot väggen och ligger i samma plan som luckorna.
+- **Vänstra luckan har gångjärnen mot väggen** och börjar 3 mm från listen. Den är fortfarande
+  398,5 mm bred. Med 50 mm list kan luckan öppnas ca 95° innan den slår i väggen. För 100° eller
+  mer behövs ca 70 mm.
+- Vänster sektion flyttas 52 mm åt höger. Inre bredd 374,5 mm (luckan täcker inte längre
+  glipan mot väggen). TV-delen blir 1670,5 mm inre bredd, med luckor på 564 mm.
+
+### 2026-12-08 – luckornas öppningsriktning
+
+Beslut i chatten, ingen skiss.
+
+- **TV-lucka 1 är högerhängd** (var vänsterhängd). TV-lucka 1 och 2 har nu gångjärnen på
+  samma skåpvägg och öppnas från varandra. Öppnas de samtidigt går de i varandra efter 90°,
+  så i 3D öppnas de 90°. TV-lucka 3 är högerhängd som förut.
+- **Luckorna på hemliga dörren** är tänkta vänsterhängd (vänster) och högerhängd (höger). I 3D
+  går de inte att öppna var för sig. Det prövades men blev buggigt, så de är fasta delar av
+  dörren och följer med när den svänger.
