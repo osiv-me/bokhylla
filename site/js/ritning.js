@@ -44,7 +44,8 @@ function mattverktyg(ut, X, Y, fs) {
  * Rita en vy som SVG-sträng.
  * @param {object} modell
  * @param {object} opt { vy: 'fram'|'bak'|'sida'|'ovan', delar?: string[] (bara dessa), utan?: string[] (exkludera),
- *   friaMatt?: bool, friaMattRorliga?: bool (ta med dörrar/luckor i fria mått) }
+ *   friaMatt?: bool, friaMattRorliga?: bool (ta med dörrar/luckor i fria mått),
+ *   rum?: bool (rita det som finns i rummet), medRum?: string[] (id i modell.rum som vyn vidgas för) }
  */
 export function ritaVy(modell, opt = {}) {
   const vy = VYER[opt.vy ?? 'fram'];
@@ -60,8 +61,13 @@ export function ritaVy(modell, opt = {}) {
     return { d, h0, h1, v0, v1, djup };
   }).sort((a, b) => a.djup - b.djup);
 
-  const H0 = Math.min(...rects.map((r) => r.h0)), H1 = Math.max(...rects.map((r) => r.h1));
-  const V0 = Math.min(...rects.map((r) => r.v0)), V1 = Math.max(...rects.map((r) => r.v1));
+  // `medRum: ['oppning']` vidgar vyn så att de saker i rummet syns, t.ex. en dörröppning bredvid bygget.
+  const ram = [...rects, ...(modell.rum ?? []).filter((d) => opt.medRum?.includes(d.id)).map((d) => {
+    const [h0, h1] = intervall(d, vy.h), [v0, v1] = intervall(d, vy.v);
+    return { h0, h1, v0, v1 };
+  })];
+  const H0 = Math.min(...ram.map((r) => r.h0)), H1 = Math.max(...ram.map((r) => r.h1));
+  const V0 = Math.min(...ram.map((r) => r.v0)), V1 = Math.max(...ram.map((r) => r.v1));
   const B = H1 - H0, H = V1 - V0;
   const stor = Math.max(B, H);
   const fs = Math.max(stor * 0.034, 14);  // textstorlek i mm-enheter
@@ -91,9 +97,11 @@ export function ritaVy(modell, opt = {}) {
   // framifrån/bakifrån, och i alla vyer med `rum: true`. Påverkar inte måtten.
   const visaRum = opt.rum ?? (!opt.delar && vy.h[0] === 0 && vy.v[0] === 1);
   ut.push(`</g><g class="rum" font-size="${fs * 0.8}">`);
-  for (const d of visaRum ? modell.rum ?? [] : []) {
-    const [h0, h1] = intervall(d, vy.h), [v0, v1] = intervall(d, vy.v);
-    if (h1 <= H0 || h0 >= H1 || v1 <= V0 || v0 >= V1) continue; // utanför vyn
+  for (const d of (modell.rum ?? []).filter((d) => d.ritas !== false && (visaRum || opt.medRum?.includes(d.id)))) {
+    const [a0, a1] = intervall(d, vy.h), [b0, b1] = intervall(d, vy.v);
+    if (a1 <= H0 || a0 >= H1 || b1 <= V0 || b0 >= V1) continue; // utanför vyn
+    // Klipp mot vyn, så att det som bara delvis syns inte sticker ut över måtten.
+    const h0 = Math.max(a0, H0), h1 = Math.min(a1, H1), v0 = Math.max(b0, V0), v1 = Math.min(b1, V1);
     ut.push(`<rect x="${X(h0)}" y="${Y(v1)}" width="${h1 - h0}" height="${v1 - v0}"><title>${esc(d.namn)}</title></rect>`);
     ut.push(`<text x="${X(h0) + fs * 0.4}" y="${Y(v1) + fs * 1.1}">${esc(d.namn)}</text>`);
   }
@@ -148,7 +156,7 @@ export function ritaVagg(modell) {
   const xs = kontur.map((p) => p[0]), ys = kontur.map((p) => p[1]);
   const H0 = Math.min(...xs), H1 = Math.max(...xs), V0 = Math.min(...ys), V1 = Math.max(...ys);
   // Bara det som sitter på väggen (inom konturens bredd), inte t.ex. ett trappräcke som går ut i rummet.
-  const rum = (modell.rum ?? []).map((d) => ({
+  const rum = (modell.rum ?? []).filter((d) => d.ritas !== false).map((d) => ({
     d, x0: d.pos[0], x1: d.pos[0] + d.storlek[0], y0: d.pos[1], y1: d.pos[1] + d.storlek[1],
   })).filter((r) => r.x0 < H1 && r.x1 > H0);
   const B = H1 - H0, H = V1 - V0;

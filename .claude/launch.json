@@ -4,8 +4,23 @@
     {
       "name": "bokhylla",
       "runtimeExecutable": "python3",
-      "runtimeArgs": ["-m", "http.server", "8417", "--directory", "site"],
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "8417",
+        "--directory",
+        "site"
+      ],
       "port": 8417
+    },
+    {
+      "name": "bokhylla-alt",
+      "runtimeExecutable": "sh",
+      "runtimeArgs": [
+        "-c",
+        "python3 -m http.server ${PORT:-8428} --directory site"
+      ],
+      "port": 8428
     }
   ]
 }

@@ -216,6 +216,7 @@ export function skapaVisare(container, modell, { onChange } = {}) {
 
   // Befintligt i rummet (fönster, element, dörröppning): bara som referens, kan inte klickas.
   for (const d of modell.rum ?? []) {
+    if (d.i3d === false) continue; // bara på ritningarna
     const geo = new THREE.BoxGeometry(...d.storlek.map((v) => v * S));
     const mesh = new THREE.Mesh(geo, skapaMaterial(modell.material[d.material] ?? {}, false));
     mesh.receiveShadow = true;

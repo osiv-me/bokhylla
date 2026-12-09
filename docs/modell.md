@@ -81,6 +81,11 @@ Kapningslistan anger ämnesmåttet längs formens längsta kant – lägg gärna
 Fönster, element, dörröppningar o.d. läggs i en egen lista `rum: [del(...), …]` bredvid `delar`.
 De ritas halvgenomskinliga i 3D och streckade i framvyn (i detaljvyer bara med `rum: true`),
 men räknas inte in i totalmått, fria mått eller kapningslistan. Ge dem ett material med `opacitet`.
+En detaljvy kan vidgas så att något i rummet syns bredvid delarna med `medRum: ['<id>', …]`
+(t.ex. dörröppningen bredvid en gavel). Det ritas då, även utan `rum: true`, och räknas in i
+vyns totalmått.
+Med `ritas: false` syns ett föremål i rummet bara i 3D (t.ex. en dörr som illustration), och med
+`i3d: false` bara på ritningarna.
 
 Med `vagg: { kontur: [[x, y], …], beskrivning }` (väggens form framifrån, i ordning runt den) visar
 Ritning-fliken först en ritning av väggen som den är uppmätt, med konturen, föremålen i `rum` och
